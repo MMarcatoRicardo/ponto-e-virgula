@@ -76,7 +76,7 @@ ponto-e-virgula/
 └── docs/screenshots/           # Imagens deste README
 ```
 
-**Lighthouse** (24/12/2026, servidor local sem compressão): desktop 98 a 100 · 100 · 100 · 100 e celular 88 a 94 · 100 · 100 · 100 (performance · acessibilidade · boas práticas · SEO), nas 9 páginas.
+**Lighthouse no ar** (24/12/2026), nas 9 páginas: desktop 98 a 100 · 100 · 100 · 100 e celular 72 a 100 · 100 · 100 · 100 (performance · acessibilidade · boas práticas · SEO). O celular oscila entre rodadas: mais vendidos deu 73 e 99 em duas medições seguidas.
 
 ## Como rodar
 
