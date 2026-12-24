@@ -1,0 +1,64 @@
+/* Página inicial: abertura, estante, começo do dia e "sua livraria". */
+.abertura { padding: 56px 0 28px; max-width: 900px; margin-left: max(20px, calc((100% - var(--largura)) / 2)); }
+.etiqueta-projeto { display: inline-block; font: 500 .82rem var(--ui); color: var(--tinta-2); border: 1px dashed var(--linha); border-radius: 999px; padding: 5px 12px; margin-bottom: 18px; }
+.abertura h1 { max-width: 15ch; }
+.abertura .sub { font-size: 1.15rem; max-width: 56ch; color: var(--tinta-2); }
+.acoes-abertura { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.area-estante { margin-top: 18px; }
+.estante { min-height: 236px; justify-content: center; }
+.estante .carregando { margin: auto; font-style: italic; color: var(--tinta-2); }
+.dica-estante { font: .85rem var(--ui); color: var(--tinta-2); text-align: center; margin-top: 12px; }
+.estante.embaralhando .lombada { pointer-events: none; }
+
+/* começo do dia */
+.comeco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 48px; align-items: center; margin-top: 96px; }
+.comeco-texto p:not(.miudo) { color: var(--tinta-2); }
+.livro-espalhado {
+  position: relative; display: block; height: 430px; padding: 34px 40px 30px; border-radius: 6px;
+  background:
+    linear-gradient(90deg, transparent 0 calc(50% - 26px), rgba(0,0,0,.10) calc(50% - 4px), rgba(0,0,0,.22) 50%, rgba(0,0,0,.08) calc(50% + 6px), transparent calc(50% + 28px)),
+    #fbf6ea;
+  box-shadow: 0 2px 0 #e4d9c3, 0 4px 0 #efe6d3, 0 6px 0 #e0d4bd, 0 30px 50px -24px rgba(0,0,0,.45);
+  column-count: 2; column-gap: 80px; column-fill: auto; overflow: hidden;
+  font-size: 1rem; line-height: 1.7;
+}
+.livro-espalhado::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px; background: linear-gradient(transparent, #fbf6ea 80%); pointer-events: none; }
+.livro-espalhado .pagina { display: contents; }
+.livro-espalhado h3 { font-size: 1.5rem; margin-bottom: 2px; }
+.livro-espalhado .autor { font-style: italic; color: var(--tinta-2); margin-bottom: 18px; }
+.livro-espalhado .cap { font: 600 .8rem var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--destaque); margin-bottom: 10px; }
+.livro-espalhado p { text-align: justify; hyphens: auto; text-indent: 1.4em; margin: 0; }
+.livro-espalhado p.primeiro { text-indent: 0; }
+.livro-espalhado p.primeiro::first-letter { float: left; font: 700 3.6rem/.8 var(--serif); margin: 6px 8px 0 0; color: var(--destaque); }
+
+/* sua livraria */
+.sua-livraria { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; margin-top: 110px; padding: 44px; background: var(--papel-3); border: 1px solid var(--linha); border-radius: 18px; }
+.sua-livraria p:not(.miudo) { color: var(--tinta-2); }
+/* a rua: três fachadas lado a lado sobre a calçada */
+.rua { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding-bottom: 14px; border-bottom: 10px solid color-mix(in srgb, var(--tinta) 22%, var(--papel)); }
+.amostra { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--tinta); text-align: center; }
+.amostra svg { width: 100%; filter: saturate(.75); transition: transform .3s cubic-bezier(.3,1.5,.6,1), filter .3s; }
+.amostra .luz { opacity: .25; transition: opacity .4s; }
+.amostra:hover svg { transform: translateY(-4px); filter: none; }
+.amostra[aria-pressed="true"] svg { filter: none; }
+.amostra[aria-pressed="true"] .luz { opacity: 1; }
+.nome-amostra { font: 700 1rem var(--serif); margin-top: 6px; }
+.frase-amostra { font: italic .82rem/1.35 var(--texto); color: var(--tinta-2); max-width: 20ch; }
+.amostra[aria-pressed="true"] .nome-amostra::after { content: " · aberta"; font: 600 .72rem var(--ui); color: var(--destaque); text-transform: uppercase; letter-spacing: .06em; }
+.tema-trocando, .tema-trocando * { transition: background-color .6s, color .6s, border-color .6s !important; }
+
+@media (max-width: 900px) {
+  .comeco, .sua-livraria { grid-template-columns: 1fr; gap: 28px; }
+  .rua { gap: 8px; }
+  .frase-amostra { display: none; }
+  .sua-livraria { padding: 26px 20px; }
+  .livro-espalhado { column-count: 1; height: 400px; padding: 26px 24px; background: #fbf6ea; }
+  .livro-espalhado p { text-align: left; }
+}
+@media (max-width: 600px) {
+  .abertura { padding-top: 32px; }
+  .estante { --altura-fila: 200px; padding: 0 6px; border-width: 10px; }
+  .lombada { --alt-m: .84; height: calc(var(--alt) * .84); width: calc(var(--larg) * .86); }
+  .enfeite-estante { width: 34px; height: 52px; }
+}
