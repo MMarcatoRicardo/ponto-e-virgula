@@ -1,0 +1,31 @@
+/* Página 404: cabe na tela sem rolagem; texto de um lado, a pilha de livros do outro. */
+.pagina-404 { min-height: 100dvh; display: flex; flex-direction: column; }
+.perdido {
+  flex: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 32px;
+  padding-block: 20px; min-height: 0;
+}
+.perdido h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); }
+.perdido-texto p:not(.miudo) { max-width: 40ch; color: var(--tinta-2); }
+.acoes-404 { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 18px; }
+.dica-404 { font: 400 .9rem/1.5 var(--ui); }
+.dica-404 strong { color: var(--tinta); }
+.dica-404 kbd {
+  font: 600 .8rem var(--ui); padding: 2px 8px; border: 1px solid var(--linha); border-bottom-width: 3px;
+  border-radius: 6px; background: var(--papel-3); color: var(--tinta);
+}
+.perdido-jogo { width: 100%; max-height: calc(100dvh - var(--topo) - 40px); display: grid; place-items: center; }
+.jogo-canvas {
+  width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - var(--topo) - 40px);
+  cursor: pointer; touch-action: manipulation; border-radius: 12px;
+}
+.jogo-canvas:focus-visible { outline: 3px solid var(--sinal); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .perdido { grid-template-columns: 1fr; gap: 6px; align-content: start; padding-block: 14px 8px; }
+  .perdido h1 { font-size: 1.9rem; margin-bottom: .25em; }
+  .perdido-texto p:not(.miudo):not(.dica-404) { font-size: .95rem; margin-bottom: .4em; }
+  .acoes-404 { margin: 10px 0 8px; }
+  .acoes-404 .botao { padding: .7em 1.1em; font-size: .9rem; }
+  .dica-404 { font-size: .82rem; margin-bottom: 0; }
+  .jogo-canvas { max-height: calc(100dvh - var(--topo) - 300px); width: auto; max-width: 100%; }
+}

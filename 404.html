@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/ponto-e-virgula/">
+  <title>Página não encontrada (404); Ponto e Vírgula</title>
+  <meta name="description" content="Este endereço saiu da estante da Ponto e Vírgula. Volte ao início, procure no catálogo ou empilhe livros enquanto isso.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/erro.css?v=2">
+</head>
+<body class="pagina-404">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="perdido envelope">
+    <div class="perdido-texto">
+      <p class="miudo">Erro 404</p>
+      <h1>Página não encontrada<span class="sinal">;</span></h1>
+      <p>Este endereço saiu da estante: o livro pode ter mudado de lugar, ou nunca esteve aqui. Procure no catálogo ou volte para o início.</p>
+      <div class="acoes-404">
+        <a class="botao quente" href="catalogo">Procurar no catálogo</a>
+        <a class="botao vazado" href="./">Voltar ao início</a>
+      </div>
+      <p class="dica-404" id="dica404"></p>
+      <p class="oculto" id="placar404" aria-live="polite"></p>
+    </div>
+    <div class="perdido-jogo" data-jogo404></div>
+  </main>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/jogo-404.js?v=2"></script>
+  <script>
+    (function () {
+      var toque = window.matchMedia && matchMedia("(pointer: coarse)").matches, rec = 0;
+      try { rec = parseInt(localStorage.getItem("pev:404:recorde"), 10) || 0; } catch (e) { /* sem armazenamento */ }
+      document.getElementById("dica404").innerHTML =
+        (toque ? "<strong>Toque na pilha para jogar</strong>" : "<kbd>espaço</kbd> <strong>para jogar</strong>") +
+        " · solte cada livro em cima do outro, sem sobrar pela borda" + (rec ? " · seu recorde: " + rec : "");
+      Jogo404.mount(document.querySelector("[data-jogo404]"), { placar: document.getElementById("placar404") });
+    })();
+  </script>
+</body>
+</html>
