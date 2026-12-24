@@ -1,163 +1,95 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mais vendidos - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mais vendidos do mês; Ponto e Vírgula</title>
+  <meta name="description" content="Os livros que mais saíram do balcão da Ponto e Vírgula no mês, empilhados por vendas.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/mais-vendidos">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Mais vendidos do mês; Ponto e Vírgula">
+  <meta property="og:description" content="Os livros que mais saíram do balcão da Ponto e Vírgula no mês, empilhados por vendas.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/mais-vendidos">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/vendidos.css?v=2">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="assinatura.html">Assinatura</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="mais-vendidos.html">Mais vendidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="resenhas.html">Resenhas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="clube.html">Clube</a></li>
-                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                        <li class="nav-item"><a class="nav-link botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos" aria-current="page">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
 
-    <main>
-        <section class="container">
-            <h2>Mais vendidos do mês</h2>
-            <p class="resumo">Ranking dos livros que mais saíram da nossa prateleira em outubro.</p>
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <h1>Mais vendidos <span id="mes">do mês</span><span class="sinal">;</span></h1>
+    <p class="sub">A altura de cada pilha é o que saiu do balcão no mês. Clique numa pilha para pegar o livro.</p>
 
-            <div class="row g-3 mb-3">
-                <div class="col-12 col-md-4">
-                    <div class="numero-card">
-                        <span class="numero">1834</span>
-                        <span class="legenda">exemplares vendidos</span>
-                    </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="numero-card">
-                        <span class="numero-texto">Torto Arado</span>
-                        <span class="legenda">campeão do mês</span>
-                    </div>
-                </div>
-                <div class="col-12 col-md-4">
-                    <div class="numero-card">
-                        <span class="numero-texto">Contemporâneo</span>
-                        <span class="legenda">gênero que mais vendeu</span>
-                    </div>
-                </div>
-            </div>
+    <div class="fichas" id="generos" role="group" aria-label="Filtrar por gênero"></div>
 
-            <div class="tabela-rolagem">
-                <table class="tabela tabela-ranking">
-                    <thead>
-                        <tr>
-                            <th>Posição</th>
-                            <th>Título</th>
-                            <th>Autor</th>
-                            <th>Gênero</th>
-                            <th>Vendas</th>
-                            <th>Nota</th>
-                            <th>Preço</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="posicao">1º</td>
-                            <td><strong>Torto Arado</strong></td>
-                            <td>Itamar Vieira Junior</td>
-                            <td>Contemporâneo</td>
-                            <td>342</td>
-                            <td>4,8</td>
-                            <td class="preco">R$ 59,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">2º</td>
-                            <td><strong>O Pequeno Príncipe</strong></td>
-                            <td>Antoine de Saint-Exupéry</td>
-                            <td>Infantojuvenil</td>
-                            <td>298</td>
-                            <td>4,9</td>
-                            <td class="preco">R$ 24,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">3º</td>
-                            <td><strong>Dom Casmurro</strong></td>
-                            <td>Machado de Assis</td>
-                            <td>Clássico</td>
-                            <td>251</td>
-                            <td>4,6</td>
-                            <td class="preco">R$ 29,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">4º</td>
-                            <td><strong>A Biblioteca da Meia-Noite</strong></td>
-                            <td>Matt Haig</td>
-                            <td>Contemporâneo</td>
-                            <td>230</td>
-                            <td>4,5</td>
-                            <td class="preco">R$ 47,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">5º</td>
-                            <td><strong>Harry Potter e a Pedra Filosofal</strong></td>
-                            <td>J.K. Rowling</td>
-                            <td>Fantasia</td>
-                            <td>214</td>
-                            <td>4,8</td>
-                            <td class="preco">R$ 49,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">6º</td>
-                            <td><strong>1984</strong></td>
-                            <td>George Orwell</td>
-                            <td>Distopia</td>
-                            <td>187</td>
-                            <td>4,7</td>
-                            <td class="preco">R$ 44,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">7º</td>
-                            <td><strong>O Hobbit</strong></td>
-                            <td>J.R.R. Tolkien</td>
-                            <td>Fantasia</td>
-                            <td>163</td>
-                            <td>4,7</td>
-                            <td class="preco">R$ 54,90</td>
-                        </tr>
-                        <tr>
-                            <td class="posicao">8º</td>
-                            <td><strong>Alice no País das Maravilhas</strong></td>
-                            <td>Lewis Carroll</td>
-                            <td>Infantojuvenil</td>
-                            <td>149</td>
-                            <td>4,4</td>
-                            <td class="preco">R$ 27,90</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
+    <section class="balcao" aria-labelledby="titulo-balcao">
+      <h2 id="titulo-balcao" class="oculto">Os cinco mais vendidos</h2>
+      <ol class="pilhas" id="pilhas" aria-busy="true"><li class="carregando">Empilhando…</li></ol>
+    </section>
 
-    <footer>
-        <div class="container">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
-        </div>
-    </footer>
+    <section class="caderno" aria-labelledby="titulo-caderno">
+      <div class="caderno-cabeca">
+        <h2 id="titulo-caderno">Caderno de vendas</h2>
+        <p class="totais" id="totais" aria-live="polite"></p>
+      </div>
+      <ol class="linhas" id="linhas"></ol>
+    </section>
+  </main>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/vendidos.js?v=2"></script>
 </body>
 </html>
