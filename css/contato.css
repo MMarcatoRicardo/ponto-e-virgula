@@ -1,0 +1,84 @@
+/* Contato: dados da loja e o cartão-postal que vira depois de postado. */
+.contato { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 56px; align-items: start; margin-top: 8px; }
+.contato-info .sub { color: var(--tinta-2); }
+.dados-loja { margin: 28px 0 0; display: grid; gap: 14px; }
+.dados-loja div { padding-bottom: 14px; border-bottom: 1px dashed var(--linha); }
+.dados-loja dt { font: 600 .78rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); margin-bottom: 2px; }
+.dados-loja dd { margin: 0; }
+
+/* ---------- o postal: as duas faces ocupam a mesma célula e o cartão gira ---------- */
+.postal-area { perspective: 1800px; }
+.postal { display: grid; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.5,0,.2,1); }
+.postal.virado { transform: rotateY(180deg); }
+.face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fffdf7; border-radius: 6px; box-shadow: 0 24px 50px -28px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.05); }
+.frente { transform: rotateY(180deg); overflow: hidden; display: flex; flex-direction: column; }
+.verso { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); padding: 26px; gap: 0; }
+.lado-msg { padding-right: 24px; border-right: 1.5px solid color-mix(in srgb, var(--tinta) 30%, transparent); display: grid; gap: 14px; align-content: start; }
+.lado-end { padding-left: 24px; display: flex; flex-direction: column; gap: 18px; }
+
+.lado-msg legend { font: 600 .82rem var(--ui); margin-bottom: 8px; }
+.assunto { cursor: pointer; }
+.assunto input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.assunto span { display: inline-block; padding: 6px 12px; border: 1.5px solid var(--linha); border-radius: 999px; font: 600 .84rem var(--ui); color: var(--tinta-2); }
+.assunto input:checked + span { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.assunto input:focus-visible + span { outline: 3px solid var(--sinal); outline-offset: 2px; }
+.lado-msg textarea {
+  width: 100%; border: 0; resize: vertical; padding: 2px; min-height: 190px;
+  background: repeating-linear-gradient(to bottom, transparent 0 29px, color-mix(in srgb, var(--tinta) 18%, transparent) 29px 30px); background-attachment: local;
+  font: italic 400 1.05rem/30px var(--texto); color: var(--tinta);
+}
+.lado-msg textarea:focus { outline: 2px solid color-mix(in srgb, var(--sinal) 60%, transparent); outline-offset: 4px; border-radius: 2px; }
+.assinatura-postal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.assinatura-postal label { font: italic 400 1rem var(--texto); margin: 0; }
+.assinatura-postal input { flex: 1; min-width: 140px; border: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--tinta) 35%, transparent); background: transparent; padding: 4px 2px; font: italic 600 1.1rem var(--serif); color: var(--tinta); }
+.assinatura-postal input:focus { outline: none; border-bottom-color: var(--destaque); }
+.assinatura-postal .erro { flex-basis: 100%; }
+.campo.invalido textarea { box-shadow: inset 0 0 0 2px #A3261B; }
+.campo.invalido input { border-bottom-color: #A3261B; }
+
+.selo { position: relative; align-self: flex-end; width: 76px; }
+.selo svg { width: 100%; filter: drop-shadow(1px 2px 2px rgba(0,0,0,.2)); }
+.selo-fundo { fill: #fff; stroke: var(--linha); stroke-dasharray: 3 2; }
+.selo-quadro { fill: var(--destaque); }
+.selo-desenho { fill: var(--sinal); }
+.selo-valor { font: 700 8px var(--ui); fill: var(--tinta); }
+.carimbo-postal {
+  position: absolute; left: -38px; top: 10px; width: 86px; height: 86px; border-radius: 50%; border: 3px double color-mix(in srgb, var(--tinta) 80%, transparent);
+  display: grid; place-content: center; text-align: center; font: 700 .62rem/1.25 var(--ui); letter-spacing: .06em; color: color-mix(in srgb, var(--tinta) 80%, transparent);
+  transform: rotate(-14deg) scale(2); opacity: 0; mix-blend-mode: multiply; pointer-events: none;
+}
+.carimbo-postal strong { font-size: .9rem; }
+.postal.carimbado .carimbo-postal { animation: carimbo-postal .45s cubic-bezier(.6,0,.4,1) forwards; }
+@keyframes carimbo-postal { 70% { opacity: .9; transform: rotate(-14deg) scale(.94); } to { opacity: .85; transform: rotate(-14deg) scale(1); } }
+.endereco-postal { display: flex; flex-direction: column; gap: 6px; font: 1rem/1.5 var(--texto); }
+.endereco-postal > * { border-bottom: 1px solid color-mix(in srgb, var(--tinta) 22%, transparent); padding-bottom: 4px; }
+.endereco-postal .para { font: italic .9rem var(--texto); color: var(--tinta-2); border: 0; }
+.endereco-postal strong { font: 700 1.2rem var(--serif); }
+.lado-end .botao { margin-top: auto; align-self: flex-start; }
+
+/* frente: a fachada da loja */
+.frente svg { width: 100%; flex: 1; min-height: 0; }
+.ceu { fill: color-mix(in srgb, var(--papel) 70%, #9cc3d6); }
+.sol { fill: var(--sinal); opacity: .8; }
+.parede { fill: var(--papel-3); stroke: var(--tinta); stroke-width: 3; }
+.placa { fill: var(--tinta); }
+.placa-texto { font: 700 28px var(--serif); fill: var(--papel); }
+.toldo path { fill: var(--destaque); }
+.vitrine-moldura, .porta { fill: var(--madeira); }
+.vitrine-luz { fill: #FFF3C4; }
+.vitrine-livros rect:nth-child(odd) { fill: var(--destaque); } .vitrine-livros rect:nth-child(even) { fill: var(--tinta); } .vitrine-livros rect:nth-child(3n) { fill: var(--sinal); }
+.calcada { fill: var(--tinta); opacity: .3; }
+.lembranca { margin: 0; padding: 14px 20px; font: italic 600 1.3rem var(--serif); text-align: center; border-top: 1px solid var(--linha); }
+
+.contato-pronto { margin-top: 26px; max-width: 520px; }
+.contato-pronto .botao { margin: 6px 10px 0 0; }
+
+@media (max-width: 960px) { .contato { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 640px) {
+  .verso { grid-template-columns: 1fr; padding: 20px 18px; }
+  .lado-msg { padding: 0 0 20px; border-right: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--tinta) 30%, transparent); }
+  .lado-end { padding: 20px 0 0; }
+  .selo { position: absolute; top: 14px; right: 14px; width: 54px; }
+  .lado-msg legend, #assuntos { padding-right: 64px; }
+  .carimbo-postal { width: 70px; height: 70px; left: -30px; }
+}

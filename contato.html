@@ -1,81 +1,139 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contato - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato; Ponto e Vírgula</title>
+  <meta name="description" content="Fale com a Ponto e Vírgula: endereço, horário e um cartão-postal que vira mensagem no WhatsApp.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/contato">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Contato; Ponto e Vírgula">
+  <meta property="og:description" content="Fale com a Ponto e Vírgula: endereço, horário e um cartão-postal que vira mensagem no WhatsApp.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/contato">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/contato.css?v=2">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="assinatura.html">Assinatura</a></li>
-                        <li class="nav-item"><a class="nav-link" href="mais-vendidos.html">Mais vendidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="resenhas.html">Resenhas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="clube.html">Clube</a></li>
-                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="contato.html">Contato</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                        <li class="nav-item"><a class="nav-link botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-                    </ul>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <div class="contato">
+      <div class="contato-info">
+        <p class="miudo">Contato</p>
+        <h1>Mande um postal<span class="sinal">;</span></h1>
+        <p class="sub">Dúvida, encomenda de um livro que não está na estante ou um oi para o clube. Escreva no verso do cartão: a resposta vem pelo WhatsApp.</p>
+        <dl class="dados-loja">
+          <div><dt>Endereço</dt><dd data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</dd></div>
+          <div><dt>Horário</dt><dd data-loja="horario">Terça a sábado, das 10h às 19h</dd></div>
+          <div><dt>Como chegar</dt><dd>A duas quadras da praça, ao lado da padaria. Tem bicicletário na porta.</dd></div>
+          <div><dt>Encomendas</dt><dd>Não achou o livro? A gente procura e avisa quanto fica.</dd></div>
+        </dl>
+      </div>
+
+      <div class="postal-area">
+        <div class="postal" id="postal">
+          <form class="face verso" id="form-contato" novalidate aria-label="Verso do cartão-postal">
+            <div class="lado-msg">
+              <fieldset class="campo"><legend>Assunto</legend>
+                <div class="fichas" id="assuntos" role="radiogroup">
+                  <label class="assunto"><input type="radio" name="assunto" value="Dúvida" checked><span>Dúvida</span></label>
+                  <label class="assunto"><input type="radio" name="assunto" value="Encomenda de livro"><span>Encomenda</span></label>
+                  <label class="assunto"><input type="radio" name="assunto" value="Clube do livro"><span>Clube</span></label>
+                  <label class="assunto"><input type="radio" name="assunto" value="Outro assunto"><span>Outro</span></label>
                 </div>
+              </fieldset>
+              <div class="campo"><label for="m-texto" class="oculto">Mensagem</label><textarea id="m-texto" name="mensagem" rows="6" required minlength="10" maxlength="500" placeholder="Escreva aqui a sua mensagem…"></textarea><div class="erro">Escreva um pouco mais (10 letras ou mais).</div></div>
+              <div class="campo assinatura-postal"><label for="m-nome">Assinado,</label><input id="m-nome" name="nome" autocomplete="name" required minlength="2" maxlength="60" placeholder="seu nome"><div class="erro">Assine o cartão.</div></div>
             </div>
-        </nav>
-    </header>
-
-    <main>
-        <section class="container formulario">
-            <h2>Fale com a gente</h2>
-            <p>Quer encomendar um livro, tirar uma dúvida ou participar do clube? Mande sua mensagem.</p>
-            <form id="formContato" onsubmit="return enviarContato()">
-                <div class="row">
-                    <div class="col-md-6">
-                        <label for="nome" class="form-label">Nome</label>
-                        <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required minlength="3" pattern="[A-Za-zÀ-ÿ ]+" title="Use apenas letras e espaços">
-                    </div>
-                    <div class="col-md-6">
-                        <label for="email" class="form-label">E-mail</label>
-                        <input type="email" id="email" class="form-control" placeholder="voce@email.com" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label for="assunto" class="form-label">Assunto</label>
-                        <select id="assunto" class="form-select" required>
-                            <option value="">Escolha um assunto</option>
-                            <option>Dúvida</option>
-                            <option>Encomenda de livro</option>
-                            <option>Clube do Livro</option>
-                            <option>Outro</option>
-                        </select>
-                    </div>
-                    <div class="col-12">
-                        <label for="mensagem" class="form-label">Mensagem</label>
-                        <textarea id="mensagem" class="form-control" rows="4" placeholder="Escreva sua mensagem (mínimo de 10 letras)" required minlength="10"></textarea>
-                    </div>
-                </div>
-                <input type="submit" class="btn btn-destaque" value="Enviar mensagem">
-            </form>
-            <div id="aviso" class="alert alert-success oculta"></div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
+            <div class="lado-end">
+              <div class="selo" aria-hidden="true"><svg viewBox="0 0 60 72"><rect x="2" y="2" width="56" height="68" rx="2" class="selo-fundo"/><rect x="7" y="7" width="46" height="46" class="selo-quadro"/><path d="M12 48 V30 Q12 20 22 20 H26 V44 H42 V48Z" class="selo-desenho"/><text x="30" y="64" text-anchor="middle" class="selo-valor">R$ 2,90</text></svg><div class="carimbo-postal" id="carimbo-postal"></div></div>
+              <div class="endereco-postal">
+                <span class="para">Para</span>
+                <strong><span data-loja="nome">Ponto e Vírgula</span><span data-loja="sinal">;</span></strong>
+                <span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span>
+                <span data-loja="cidade">Curitiba/PR</span>
+              </div>
+              <button type="submit" class="botao quente">Postar o cartão</button>
+            </div>
+          </form>
+          <div class="face frente" aria-hidden="true">
+            <svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="380" class="ceu"/>
+              <circle cx="500" cy="80" r="40" class="sol"/>
+              <rect x="120" y="110" width="360" height="270" class="parede"/>
+              <rect x="120" y="110" width="360" height="56" class="placa"/>
+              <text x="300" y="148" text-anchor="middle" class="placa-texto" id="placa-postal">Ponto e Vírgula;</text>
+              <g class="toldo">
+                <path d="M120 166 h40 v26 a20 14 0 0 1 -40 0Z"/><path d="M200 166 h40 v26 a20 14 0 0 1 -40 0Z"/><path d="M280 166 h40 v26 a20 14 0 0 1 -40 0Z"/><path d="M360 166 h40 v26 a20 14 0 0 1 -40 0Z"/><path d="M440 166 h40 v26 a20 14 0 0 1 -40 0Z"/>
+              </g>
+              <rect x="150" y="220" width="200" height="130" class="vitrine-moldura"/>
+              <rect x="162" y="232" width="176" height="106" class="vitrine-luz"/>
+              <g class="vitrine-livros"><rect x="176" y="270" width="16" height="64"/><rect x="196" y="262" width="20" height="72"/><rect x="220" y="276" width="14" height="58"/><rect x="238" y="266" width="22" height="68"/><rect x="264" y="272" width="16" height="62"/><rect x="284" y="260" width="18" height="74"/><rect x="306" y="274" width="20" height="60"/></g>
+              <rect x="380" y="220" width="70" height="160" class="porta"/>
+              <rect x="0" y="372" width="600" height="8" class="calcada"/>
+            </svg>
+            <p class="lembranca">Lembranças da <span data-loja="nome">Ponto e Vírgula</span><span data-loja="sinal">;</span></p>
+          </div>
         </div>
-    </footer>
+        <div class="contato-pronto" id="contato-pronto" hidden></div>
+      </div>
+    </div>
+  </main>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/contato.js"></script>
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/contato.js?v=2"></script>
 </body>
 </html>
