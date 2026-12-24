@@ -1,0 +1,43 @@
+/* Catálogo: busca, filtros e livros em pé na prateleira. */
+.cabeca-catalogo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-top: 8px; }
+.cabeca-catalogo h1 { margin-bottom: 4px; }
+.cabeca-catalogo .sub { color: var(--tinta-2); margin: 0; }
+.busca { position: relative; flex: 0 1 360px; }
+.busca svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--tinta-2); }
+.busca input {
+  width: 100%; padding: 13px 16px 13px 44px; border: 2px solid var(--tinta); border-radius: 999px; background: var(--papel-3);
+  font: 500 1rem var(--ui); color: var(--tinta);
+}
+.busca input:focus { outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--sinal) 45%, transparent); }
+
+.filtros { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; margin: 26px 0 30px; padding: 16px 0; border-block: 1px solid var(--linha); }
+.selecoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font: 600 .88rem var(--ui); }
+.selecoes select { margin-left: 6px; padding: 7px 10px; border: 1.5px solid var(--linha); border-radius: 8px; background: var(--papel-3); font: 500 .9rem var(--ui); color: var(--tinta); }
+.so-trecho { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.so-trecho input { width: 18px; height: 18px; accent-color: var(--destaque); }
+
+/* prateleira: cada fileira de livros fica em pé sobre uma tábua */
+.prateleira { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); row-gap: 34px; }
+.livro-em-pe { position: relative; display: flex; flex-direction: column; padding: 0 14px 20px; }
+.livro-em-pe::after { /* tábua */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px;
+  background: linear-gradient(var(--madeira), var(--madeira-esc)); box-shadow: 0 8px 12px -8px rgba(0,0,0,.5);
+}
+.livro-em-pe .link-capa { display: block; position: relative; margin-bottom: 14px; transition: transform .25s cubic-bezier(.3,1.5,.6,1); }
+.livro-em-pe .link-capa:hover, .livro-em-pe .link-capa:focus-visible { transform: translateY(-8px) rotate(-1.5deg); }
+.livro-em-pe .selo { position: absolute; top: 10px; right: -8px; background: var(--sinal); color: var(--tinta); font: 700 .7rem var(--ui); padding: 4px 8px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.25); transform: rotate(4deg); }
+.livro-em-pe h2 { font-size: 1.05rem; margin: 0 0 2px; }
+.livro-em-pe h2 a { color: var(--tinta); text-decoration: none; }
+.livro-em-pe h2 a:hover { color: var(--destaque); }
+.livro-em-pe .autor { font: .86rem var(--ui); color: var(--tinta-2); margin-bottom: 10px; }
+.livro-em-pe .rodape-livro { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; }
+.livro-em-pe .preco { font: 700 1.1rem var(--serif); }
+.livro-em-pe mark { background: color-mix(in srgb, var(--sinal) 45%, transparent); color: inherit; padding: 0 1px; border-radius: 2px; }
+.nada { text-align: center; padding: 50px 10px; color: var(--tinta-2); font-size: 1.1rem; }
+
+@media (max-width: 560px) {
+  .prateleira { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+  .livro-em-pe { padding: 0 9px 18px; }
+  .busca { flex-basis: 100%; }
+  .selecoes { width: 100%; }
+}

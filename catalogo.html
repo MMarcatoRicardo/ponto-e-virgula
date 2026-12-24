@@ -1,116 +1,110 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/puro.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo · Ponto e Vírgula; livraria</title>
+  <meta name="description" content="Os 22 clássicos brasileiros da Ponto e Vírgula: busque por título ou autor, filtre por gênero e movimento literário e ponha na sacola.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/catalogo">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Catálogo · Ponto e Vírgula; livraria">
+  <meta property="og:description" content="Os 22 clássicos brasileiros da Ponto e Vírgula: busque por título ou autor, filtre por gênero e movimento literário e ponha na sacola.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/catalogo">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/catalogo.css?v=2">
 </head>
 <body>
-    <header class="topo">
-        <nav class="conteudo barra">
-            <a class="marca" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-            <ul class="menu">
-                <li><a href="index.html">Início</a></li>
-                <li><a class="ativo" href="catalogo.html">Catálogo</a></li>
-                <li><a href="assinatura.html">Assinatura</a></li>
-                <li><a href="mais-vendidos.html">Mais vendidos</a></li>
-                <li><a href="resenhas.html">Resenhas</a></li>
-                <li><a href="clube.html">Clube</a></li>
-                <li><a href="sobre.html">Sobre</a></li>
-                <li><a href="contato.html">Contato</a></li>
-                <li><a href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                <li><a class="botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-            </ul>
-        </nav>
-    </header>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo" aria-current="page">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
 
-    <main class="conteudo">
-        <h2 class="topo-catalogo">Catálogo</h2>
-        <div class="grade">
-            <a class="item" href="livro.html" onclick="escolherLivro(0)">
-                <img src="img/livros/dom-casmurro.jpg" alt="Capa de Dom Casmurro">
-                <h3>Dom Casmurro</h3>
-                <p>Machado de Assis</p>
-                <p class="preco">R$ 29,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(1)">
-                <img src="img/livros/1984.jpg" alt="Capa de 1984">
-                <h3>1984</h3>
-                <p>George Orwell</p>
-                <p class="preco">R$ 44,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(2)">
-                <img src="img/livros/o-hobbit.jpg" alt="Capa de O Hobbit">
-                <h3>O Hobbit</h3>
-                <p>J.R.R. Tolkien</p>
-                <p class="preco">R$ 54,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(3)">
-                <img src="img/livros/o-pequeno-principe.jpg" alt="Capa de O Pequeno Príncipe">
-                <h3>O Pequeno Príncipe</h3>
-                <p>Antoine de Saint-Exupéry</p>
-                <p class="preco">R$ 24,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(4)">
-                <img src="img/livros/a-hora-da-estrela.jpg" alt="Capa de A Hora da Estrela">
-                <h3>A Hora da Estrela</h3>
-                <p>Clarice Lispector</p>
-                <p class="preco">R$ 34,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(5)">
-                <img src="img/livros/a-revolucao-dos-bichos.jpg" alt="Capa de A Revolução dos Bichos">
-                <h3>A Revolução dos Bichos</h3>
-                <p>George Orwell</p>
-                <p class="preco">R$ 32,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(6)">
-                <img src="img/livros/harry-potter-e-a-pedra-filosofal.jpg" alt="Capa de Harry Potter e a Pedra Filosofal">
-                <h3>Harry Potter e a Pedra Filosofal</h3>
-                <p>J.K. Rowling</p>
-                <p class="preco">R$ 49,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(7)">
-                <img src="img/livros/alice-no-pais-das-maravilhas.jpg" alt="Capa de Alice no País das Maravilhas">
-                <h3>Alice no País das Maravilhas</h3>
-                <p>Lewis Carroll</p>
-                <p class="preco">R$ 27,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(8)">
-                <img src="img/livros/torto-arado.jpg" alt="Capa de Torto Arado">
-                <h3>Torto Arado</h3>
-                <p>Itamar Vieira Junior</p>
-                <p class="preco">R$ 59,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(9)">
-                <img src="img/livros/tudo-e-rio.jpg" alt="Capa de Tudo é Rio">
-                <h3>Tudo é Rio</h3>
-                <p>Carla Madeira</p>
-                <p class="preco">R$ 52,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(10)">
-                <img src="img/livros/a-biblioteca-da-meia-noite.jpg" alt="Capa de A Biblioteca da Meia-Noite">
-                <h3>A Biblioteca da Meia-Noite</h3>
-                <p>Matt Haig</p>
-                <p class="preco">R$ 47,90</p>
-            </a>
-            <a class="item" href="livro.html" onclick="escolherLivro(11)">
-                <img src="img/livros/e-assim-que-acaba.jpg" alt="Capa de É Assim que Acaba">
-                <h3>É Assim que Acaba</h3>
-                <p>Colleen Hoover</p>
-                <p class="preco">R$ 44,90</p>
-            </a>
-        </div>
-    </main>
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <div class="cabeca-catalogo">
+      <div>
+        <h1>Catálogo<span class="sinal">;</span></h1>
+        <p class="sub" id="resumo" aria-live="polite">Carregando os livros…</p>
+      </div>
+      <label class="busca">
+        <span class="oculto">Buscar por título ou autor</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="busca" placeholder="Título ou autor, ex.: Machado" autocomplete="off">
+      </label>
+    </div>
 
-    <footer>
-        <div class="conteudo">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
-        </div>
-    </footer>
+    <div class="filtros" role="group" aria-label="Filtros do catálogo">
+      <div class="fichas" id="generos" aria-label="Gênero"></div>
+      <div class="selecoes">
+        <label>Movimento <select id="movimento"><option value="">Todos</option></select></label>
+        <label>Ordem <select id="ordem">
+          <option value="vendidos">Mais vendidos</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="antigos">Mais antigos</option>
+          <option value="az">Título, de A a Z</option>
+        </select></label>
+        <label class="so-trecho"><input type="checkbox" id="so-trecho"> Só os que dá para folhear aqui</label>
+      </div>
+    </div>
 
-    <script src="js/livros.js"></script>
+    <ul class="prateleira" id="prateleira"></ul>
+    <div class="nada" id="nada" hidden>
+      <p>Nenhum livro na estante com esses filtros.</p>
+      <button type="button" class="botao vazado" id="limpar">Limpar a busca e os filtros</button>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/catalogo.js?v=2"></script>
 </body>
 </html>
