@@ -1,56 +1,121 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resenhas - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resenhas dos leitores; Ponto e Vírgula</title>
+  <meta name="description" content="Fichas de leitura dos clientes da Ponto e Vírgula, pregadas no mural. Escreva a sua.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/resenhas">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Resenhas dos leitores; Ponto e Vírgula">
+  <meta property="og:description" content="Fichas de leitura dos clientes da Ponto e Vírgula, pregadas no mural. Escreva a sua.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/resenhas">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/resenhas.css?v=2">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="assinatura.html">Assinatura</a></li>
-                        <li class="nav-item"><a class="nav-link" href="mais-vendidos.html">Mais vendidos</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="resenhas.html">Resenhas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="clube.html">Clube</a></li>
-                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                        <li class="nav-item"><a class="nav-link botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas" aria-current="page">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
 
-    <main>
-        <section class="container">
-            <h2>Resenhas dos leitores</h2>
-            <p id="resumo"></p>
-            <a href="nova-resenha.html" class="btn btn-destaque">Escrever resenha</a>
-            <div id="listaResenhas" class="row"></div>
-        </section>
-    </main>
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <div class="cabeca-resenhas">
+      <div>
+        <h1>Resenhas<span class="sinal">;</span></h1>
+        <p class="sub">Quem devolve o livro deixa a ficha preenchida. O mural fica perto do caixa.</p>
+        <p class="resumo-resenhas" id="resumo" aria-live="polite"></p>
+      </div>
+      <div class="acoes-resenhas">
+        <label class="filtro-livro">Livro <select id="filtro"><option value="">Todos</option></select></label>
+        <a class="botao quente" href="#escrever">Escrever a minha</a>
+      </div>
+    </div>
 
-    <footer>
-        <div class="container">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
+    <section aria-labelledby="titulo-mural">
+      <h2 id="titulo-mural" class="oculto">Mural de resenhas</h2>
+      <ul class="mural" id="mural"></ul>
+      <p class="mural-vazio" id="mural-vazio" hidden>Ninguém escreveu sobre este livro ainda. Que tal ser a primeira ficha?</p>
+    </section>
+
+    <section class="escrever" id="escrever" aria-labelledby="titulo-escrever">
+      <form class="ficha-branca" id="form-resenha" novalidate>
+        <div class="ficha-cab"><span><span data-loja="nome">Ponto e Vírgula</span><span data-loja="sinal">;</span> · ficha de leitura</span><span>nº <span id="numero-ficha">—</span></span></div>
+        <h2 id="titulo-escrever">Sua ficha</h2>
+        <div class="campo"><label for="r-livro">Livro que você leu</label><select id="r-livro" name="livro" required><option value="">Escolha o livro</option></select><div class="erro">Escolha o livro.</div></div>
+        <div class="duas">
+          <div class="campo"><label for="r-nome">Seu nome</label><input id="r-nome" name="nome" autocomplete="given-name" required minlength="2" maxlength="40"><div class="erro">Diga seu nome (pode ser só o primeiro).</div></div>
+          <fieldset class="campo nota-campo"><legend>Nota</legend>
+            <div class="estrelas-escolha">
+              <input type="radio" name="nota" id="n5" value="5"><label for="n5" title="5, excelente">★</label>
+              <input type="radio" name="nota" id="n4" value="4"><label for="n4" title="4, muito bom">★</label>
+              <input type="radio" name="nota" id="n3" value="3"><label for="n3" title="3, bom">★</label>
+              <input type="radio" name="nota" id="n2" value="2"><label for="n2" title="2, regular">★</label>
+              <input type="radio" name="nota" id="n1" value="1"><label for="n1" title="1, não gostei">★</label>
+            </div><div class="erro">Dê uma nota de 1 a 5.</div></fieldset>
         </div>
-    </footer>
+        <div class="campo"><label for="r-titulo">Em uma frase</label><input id="r-titulo" name="titulo" required minlength="4" maxlength="70" placeholder="Ex.: Capitu continua um mistério"><div class="erro">Escreva uma frase curta (4 letras ou mais).</div></div>
+        <div class="campo"><label for="r-texto">O que você achou</label><textarea id="r-texto" name="texto" rows="5" required minlength="20" maxlength="600" placeholder="Sem spoiler do final, combinado?"></textarea><div class="erro">Conte um pouco mais (20 letras ou mais).</div></div>
+        <div class="ficha-pe">
+          <button type="submit" class="botao quente">Carimbar e pregar no mural</button>
+          <small>A ficha fica guardada só neste navegador.</small>
+        </div>
+        <div class="carimbo-grande" aria-hidden="true"></div>
+      </form>
+    </section>
+  </main>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/livros.js"></script>
-    <script src="js/resenhas.js"></script>
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/resenhas.js?v=2"></script>
 </body>
 </html>

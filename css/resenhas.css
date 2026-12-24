@@ -1,0 +1,79 @@
+/* Resenhas: fichas de leitura pregadas no mural e a ficha em branco que recebe carimbo. */
+.cabeca-resenhas { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-top: 8px; }
+.cabeca-resenhas h1 { margin-bottom: 4px; }
+.cabeca-resenhas .sub { color: var(--tinta-2); margin: 0 0 6px; }
+.resumo-resenhas { font: 600 .9rem var(--ui); color: var(--tinta-2); margin: 0; min-height: 1.4em; }
+.acoes-resenhas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.filtro-livro { font: 600 .88rem var(--ui); }
+.filtro-livro select { margin-left: 6px; padding: 9px 10px; border: 1.5px solid var(--linha); border-radius: 8px; background: var(--papel-3); font: 500 .92rem var(--ui); color: var(--tinta); max-width: 240px; }
+
+/* ---------- ficha (vale para o mural e para o formulário) ---------- */
+.ficha-r, .ficha-branca {
+  position: relative; background: #fdf9ee; color: #2a241d; border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 14px 26px -16px rgba(0,0,0,.55);
+}
+.ficha-cab { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 2px solid color-mix(in srgb, #c0392b 60%, transparent); font: 600 .7rem var(--ui); letter-spacing: .1em; text-transform: uppercase; color: #6b5f4d; }
+
+/* ---------- mural ---------- */
+.mural { list-style: none; margin: 36px 0 0; padding: 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 34px 28px; align-items: start;
+  background: color-mix(in srgb, #b98a5a 30%, var(--papel)); border: 12px solid var(--madeira); border-radius: 6px;
+  background-image: radial-gradient(color-mix(in srgb, #7a5530 22%, transparent) 1.2px, transparent 1.4px); background-size: 9px 9px; }
+.ficha-r { padding: 18px 20px 16px; transform: rotate(var(--giro)); transition: transform .25s; display: flex; flex-direction: column; }
+.ficha-r:hover, .ficha-r:focus-within { transform: rotate(0) translateY(-3px); }
+.tacha { position: absolute; top: -8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffb59a, var(--destaque) 60%); box-shadow: 0 3px 4px rgba(0,0,0,.35); }
+.livro-ficha { display: flex; gap: 10px; align-items: center; margin: 12px 0 8px; color: inherit; text-decoration: none; }
+.livro-ficha .lombadinha { width: 9px; height: 34px; border-radius: 2px; background: var(--cor); flex: none; }
+.livro-ficha strong { display: block; font: 600 1rem/1.2 var(--serif); }
+.livro-ficha em { font: italic .82rem var(--texto); color: #7a6e5e; }
+.livro-ficha:hover strong { color: var(--destaque); }
+.ficha-r h3 { font: italic 600 1.12rem/1.3 var(--serif); margin: 6px 0 6px; }
+.texto-ficha { font: 400 .95rem/28px var(--texto); margin: 0 0 12px; }
+.ficha-pe-r { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
+.leitor { font: italic 600 1rem var(--serif); }
+.leitor::before { content: "— "; }
+.carimbo, .carimbo-grande {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 10px; border: 2.5px double var(--destaque); border-radius: 6px;
+  color: var(--destaque); font: 700 .7rem/1.2 var(--ui); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-7deg); opacity: .85; mix-blend-mode: multiply;
+}
+.carimbo span:first-child, .carimbo-grande span:first-child { font-size: .95rem; letter-spacing: .1em; }
+.tirar-ficha { align-self: flex-start; margin-top: 10px; background: none; border: 0; padding: 0; font: .8rem var(--ui); color: #7a6e5e; text-decoration: underline; cursor: pointer; }
+.ficha-r.recem { animation: pregar .6s cubic-bezier(.3,1.5,.6,1); outline: 3px solid var(--sinal); outline-offset: 4px; }
+@keyframes pregar { from { transform: translateY(-40px) rotate(-8deg) scale(1.05); opacity: 0; } }
+.mural-vazio { padding: 30px; text-align: center; color: var(--tinta-2); font-style: italic; }
+
+/* ---------- escrever: ficha em branco ---------- */
+.escrever { margin-top: 80px; scroll-margin-top: calc(var(--topo) + 20px); }
+.ficha-branca { max-width: 720px; margin-inline: auto; padding: 26px 34px 28px; display: grid; gap: 16px; }
+.ficha-branca h2 { margin: 6px 0 0; }
+.ficha-branca .duas { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: start; }
+.ficha-branca .campo input, .ficha-branca .campo select { background: transparent; border: 0; border-bottom: 1.5px solid #b9ab94; border-radius: 0; padding: 8px 2px; font: 500 1.05rem var(--texto); }
+.ficha-branca .campo textarea { background: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, #5b86b0 30%, transparent) 27px 28px); background-attachment: local; border: 0; border-radius: 0; padding: 4px 2px; font: 400 1rem/28px var(--texto); resize: vertical; }
+.ficha-branca .campo input:focus, .ficha-branca .campo select:focus, .ficha-branca .campo textarea:focus { box-shadow: none; border-bottom-color: var(--destaque); outline: 2px solid color-mix(in srgb, var(--sinal) 50%, transparent); outline-offset: 2px; }
+.ficha-branca .campo.invalido input, .ficha-branca .campo.invalido select { border-bottom-color: #A3261B; }
+.ficha-branca .campo.invalido .erro { display: block; }
+.estrelas-escolha { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
+.estrelas-escolha input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.estrelas-escolha label { font-size: 2rem; line-height: 1; color: #cfc3ae; cursor: pointer; margin: 0; transition: color .1s, transform .15s; }
+.estrelas-escolha label:hover, .estrelas-escolha label:hover ~ label, .estrelas-escolha input:checked ~ label { color: var(--sinal); }
+.estrelas-escolha input:focus-visible + label { outline: 3px solid var(--sinal); outline-offset: 2px; border-radius: 4px; }
+.estrelas-escolha label:hover { transform: scale(1.15); }
+.ficha-pe { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.ficha-pe small { font: .82rem var(--ui); color: #7a6e5e; }
+.carimbo-grande { position: absolute; right: 40px; bottom: 90px; font-size: 1rem; padding: 10px 18px; border-width: 4px; opacity: 0; transform: rotate(-12deg) scale(2.4); pointer-events: none; }
+.carimbo-grande span:first-child { font-size: 1.5rem; }
+.ficha-branca.carimbando .carimbo-grande { animation: carimbar .5s cubic-bezier(.6,0,.4,1) forwards; }
+.ficha-branca.carimbando { animation: tranco .5s .32s; }
+@keyframes carimbar { 60% { opacity: .9; transform: rotate(-12deg) scale(.92); } to { opacity: .85; transform: rotate(-12deg) scale(1); } }
+@keyframes tranco { 30% { transform: translateY(3px); } }
+
+/* reserva o espaço do mural enquanto o JavaScript prega as fichas (evita a página pular) */
+.mural:empty { min-height: 770px; }
+@media (max-width: 1100px) { .mural:empty { min-height: 1050px; } }
+
+@media (max-width: 760px) {
+  .mural:empty { min-height: 2250px; }
+  .mural { padding: 18px 14px; border-width: 8px; grid-template-columns: 1fr; }
+  .ficha-branca { padding: 22px 18px; }
+  .ficha-branca .duas { grid-template-columns: 1fr; }
+  .carimbo-grande { right: 16px; bottom: 120px; }
+}
