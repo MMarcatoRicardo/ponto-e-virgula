@@ -44,7 +44,7 @@ A versão entregue está guardada na tag [`entrega-faculdade`](https://github.co
 3. **Cada página com um objeto do tema.** Estante, pilha no balcão, mesa do clube, mural de fichas, caixa de papelão e cartão-postal, em vez de cards genéricos.
 4. **Modelo, não loja única.** Trocar de livraria é trocar o cadastro da loja (`dados/loja.json`) e o acervo (`dados/livros.json`).
 
-Até o erro tem tema: a **página 404** é uma pilha de livros, e ao apertar espaço (ou tocar) vira um jogo de empilhar. Cada livro desliza sobre a pilha, o que passa da borda cai, e acertar em cheio três vezes devolve largura. A página cabe na tela sem rolagem e guarda o recorde no navegador.
+Até o erro tem tema: a **página 404** é uma estante com uma vaga vazia, e ao apertar espaço (ou tocar) vira um jogo de achar o livro. Um leitor pede um título, e é preciso tirar a lombada certa antes de o marcador do tempo acabar; a cada acerto a estante embaralha e o tempo encurta. Funciona com mouse, toque ou teclado (setas e Enter), cabe na tela sem rolagem e guarda o recorde no navegador.
 
 ## Stack e arquitetura
 
@@ -64,7 +64,7 @@ HTML, CSS e JavaScript puros, **sem framework, sem build e sem dependências**. 
 ```
 ponto-e-virgula/
 ├── index.html … contato.html  # As páginas da loja
-├── 404.html                    # Página não encontrada + jogo de empilhar livros
+├── 404.html                    # Página não encontrada + jogo de achar o livro na estante
 ├── dados/loja.json             # Cadastro da loja: troque aqui para virar outra livraria
 ├── dados/livros.json           # Acervo, preços, vendas do mês e trechos
 ├── css/loja.css                # Identidade, topo, sacola e componentes comuns

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/ponto-e-virgula/">
   <title>Página não encontrada (404); Ponto e Vírgula</title>
-  <meta name="description" content="Este endereço saiu da estante da Ponto e Vírgula. Volte ao início, procure no catálogo ou empilhe livros enquanto isso.">
+  <meta name="description" content="Este endereço saiu da estante da Ponto e Vírgula. Volte ao início, procure no catálogo ou ajude o livreiro a achar livros na estante.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#F4ECDD">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -57,8 +57,8 @@
       var toque = window.matchMedia && matchMedia("(pointer: coarse)").matches, rec = 0;
       try { rec = parseInt(localStorage.getItem("pev:404:recorde"), 10) || 0; } catch (e) { /* sem armazenamento */ }
       document.getElementById("dica404").innerHTML =
-        (toque ? "<strong>Toque na pilha para jogar</strong>" : "<kbd>espaço</kbd> <strong>para jogar</strong>") +
-        " · solte cada livro em cima do outro, sem sobrar pela borda" + (rec ? " · seu recorde: " + rec : "");
+        (toque ? "<strong>Toque na estante para jogar</strong>" : "<kbd>espaço</kbd> <strong>para jogar</strong>") +
+        " · ache o livro que o leitor pediu antes de o tempo acabar" + (toque ? "" : " (setas e Enter também valem)") + (rec ? " · seu recorde: " + rec : "");
       Jogo404.mount(document.querySelector("[data-jogo404]"), { placar: document.getElementById("placar404") });
     })();
   </script>

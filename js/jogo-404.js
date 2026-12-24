@@ -1,24 +1,28 @@
-/* Página 404 que vira jogo: empilhar livros.
-   Um livro desliza por cima da pilha; espaço (ou toque) solta. O que passar da borda do livro de baixo cai no chão,
-   e o próximo vem mais estreito. Acertar na mosca três vezes seguidas devolve um pouco de largura.
+/* Página 404 que vira jogo: achar o livro na estante.
+   Um leitor pede um título; a pessoa acha a lombada certa antes de o marcador do tempo acabar.
+   Cada acerto embaralha a estante e o tempo diminui. Lombada errada ou tempo esgotado encerram.
+   Mouse/toque escolhem a lombada; no teclado, setas andam pela estante e Enter (ou espaço) tira o livro.
    Sem dependências. Uso: Jogo404.mount(elemento, { placar: elementoAriaLive }). */
 (function () {
   "use strict";
 
   var REC_KEY = "pev:404:recorde";
-  var ALT = 26;                       /* espessura de cada livro deitado */
   var RESERVA = [                     /* usado se dados/livros.json não carregar */
-    { titulo: "Dom Casmurro", capa: { fundo: "#6E2C3A", tinta: "#E8C9A0" } },
-    { titulo: "Iracema", capa: { fundo: "#2F5D50", tinta: "#F1E3C2" } },
-    { titulo: "O Cortiço", capa: { fundo: "#8A5A2B", tinta: "#F4E6CC" } },
-    { titulo: "Senhora", capa: { fundo: "#3B4A6B", tinta: "#EADDC0" } },
-    { titulo: "Memórias Póstumas", capa: { fundo: "#4A3A2A", tinta: "#E9D3A8" } }
+    { titulo: "Dom Casmurro", autor: "Machado de Assis", capa: { fundo: "#6E2C3A", tinta: "#E8C9A0" } },
+    { titulo: "Iracema", autor: "José de Alencar", capa: { fundo: "#2F5D50", tinta: "#F1E3C2" } },
+    { titulo: "O Cortiço", autor: "Aluísio Azevedo", capa: { fundo: "#8A5A2B", tinta: "#F4E6CC" } },
+    { titulo: "Senhora", autor: "José de Alencar", capa: { fundo: "#3B4A6B", tinta: "#EADDC0" } },
+    { titulo: "O Alienista", autor: "Machado de Assis", capa: { fundo: "#2E5E5A", tinta: "#E6F0E8" } },
+    { titulo: "A Moreninha", autor: "Joaquim Manuel de Macedo", capa: { fundo: "#B9754A", tinta: "#2A1C12" } },
+    { titulo: "Lucíola", autor: "José de Alencar", capa: { fundo: "#7A3B52", tinta: "#F1D9C6" } },
+    { titulo: "Helena", autor: "Machado de Assis", capa: { fundo: "#C08A6B", tinta: "#2A1C12" } }
   ];
 
   function lerRecorde() { try { return parseInt(localStorage.getItem(REC_KEY), 10) || 0; } catch (e) { return 0; } }
   function salvarRecorde(v) { try { localStorage.setItem(REC_KEY, String(v)); } catch (e) { /* sem armazenamento */ } }
   function cor(nome, padrao) { return getComputedStyle(document.documentElement).getPropertyValue(nome).trim() || padrao; }
   function embaralhar(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function suave(t) { return t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t); }
 
   function mount(host, opcoes) {
     opcoes = opcoes || {};
@@ -26,107 +30,108 @@
     host.dataset.montado = "1";
 
     var estreito = host.clientWidth < 460;
-    var W = estreito ? 380 : 560, H = estreito ? 400 : 440;
-    var CHAO = H - 46, LARG0 = estreito ? 170 : 210;
+    var W = estreito ? 380 : 560, H = 440;
+    var N = estreito ? 8 : 12;                       /* lombadas na estante */
+    var EST_X = 18, EST_W = W - 36, BASE = H - 44;   /* estante: tábua de baixo em BASE */
+    var TOPO_EST = BASE - 210;
     var toque = window.matchMedia && matchMedia("(pointer: coarse)").matches;
     var calmo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    host.innerHTML = '<canvas class="jogo-canvas" tabindex="0" role="img" aria-label="Pilha de livros sobre uma mesa, com um livro chamado Página 404 solto no ar. ' +
-      (toque ? "Toque" : "Aperte espaço") + ' para jogar: solte cada livro em cima da pilha sem deixar sobrar pela borda."></canvas>';
+    host.innerHTML = '<canvas class="jogo-canvas" tabindex="0" role="img" aria-label="Estante com uma vaga vazia e uma ficha de pedido: procura-se Página 404. ' +
+      (toque ? "Toque" : "Aperte espaço") + ' para jogar: ache na estante o livro que o leitor pediu antes de o tempo acabar."></canvas>';
     var cv = host.querySelector("canvas"), ctx = cv.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + " / " + H;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    var livros = RESERVA.slice(), fila = [], recorde = lerRecorde(), ultimo = 0;
+    var livros = RESERVA.slice(), recorde = lerRecorde(), ultimo = 0;
     fetch("dados/livros.json").then(function (r) { return r.json(); })
-      .then(function (l) { if (Array.isArray(l) && l.length) { livros = l; fila = []; if (s.modo === "parado") s = cenaParada(); } })
+      .then(function (l) { if (Array.isArray(l) && l.length >= N) { livros = l; if (s.modo === "parado") s = cenaParada(); } })
       .catch(function () { /* fica com a reserva */ });
 
-    function proximoLivro() {
-      if (!fila.length) fila = embaralhar(livros.slice());
-      var l = fila.pop();
-      return { titulo: l.titulo, fundo: l.capa.fundo, tinta: l.capa.tinta };
+    function lombada(l) {
+      return { titulo: l.titulo, autor: l.autor, fundo: l.capa.fundo, tinta: l.capa.tinta, alt: 150 + Math.floor(Math.random() * 50), lev: 0 };
     }
 
-    function base(i, w) { var l = proximoLivro(); l.w = w; l.x = (W - w) / 2 + (i % 2 ? 6 : -4); return l; }
+    function montarEstante(alvo) {
+      var outros = embaralhar(livros.filter(function (l) { return l !== alvo; })).slice(0, N - 1);
+      outros.push(alvo);
+      return embaralhar(outros).map(lombada);
+    }
 
     function cenaParada() {
-      var pilha = [base(0, LARG0 + 24), base(1, LARG0 + 8), base(2, LARG0)];
-      pilha[2].x = (W - LARG0) / 2;
-      var solto = { titulo: "Página 404", fundo: cor("--destaque", "#9C3D24"), tinta: cor("--papel", "#F4ECDD"), w: LARG0, x: (W - LARG0) / 2 + 30 };
-      return { modo: "parado", t: 0, tm: 0, pilha: pilha, mov: solto, dir: 1, vel: 0, cam: 0, camAlvo: 0, caindo: [], pontos: 0, seguidos: 0, avisos: [], novoRecorde: false, queda: null };
+      var est = embaralhar(livros.slice()).slice(0, N).map(lombada);
+      est[Math.floor(N / 2)] = null;                   /* a vaga do livro que sumiu */
+      return { modo: "parado", t: 0, tm: 0, est: est, pedido: { titulo: "Página 404", autor: "procura-se" }, cursor: -1, pontos: 0,
+               tempo: 1, limite: 1, voando: null, erro: -1, motivo: "", novoRecorde: false };
     }
 
-    function novoMovel() {
-      var topo = s.pilha[s.pilha.length - 1], l = proximoLivro();
-      s.dir = s.pilha.length % 2 ? 1 : -1;
-      l.w = topo.w; l.x = s.dir > 0 ? -l.w * 0.6 : W - l.w * 0.4;
-      s.mov = l; s.queda = null;
+    function novaRodada() {
+      var alvo = livros[Math.floor(Math.random() * livros.length)];
+      if (s.pedido && alvo.titulo === s.pedido.titulo) alvo = livros[(livros.indexOf(alvo) + 1) % livros.length];
+      s.est = montarEstante(alvo);
+      s.pedido = { titulo: alvo.titulo, autor: alvo.autor };
+      s.limite = Math.max(2.2, 6.5 - s.pontos * 0.3);
+      s.tempo = s.limite; s.tm = 0; s.erro = -1;
+      anunciar("O leitor procura " + alvo.titulo + ", de " + alvo.autor + ".");
     }
+
+    /* aviso para leitor de tela: o pedido de cada rodada e a lombada sob o cursor do teclado */
+    function anunciar(txt) { if (opcoes.placar) opcoes.placar.textContent = txt; }
 
     function comecar() {
-      s.modo = "jogando"; s.tm = 0; s.pontos = 0; s.seguidos = 0; s.vel = estreito ? 150 : 180;
-      s.pilha[2].x = (W - LARG0) / 2; s.pilha[2].w = LARG0;
-      novoMovel();
+      s = cenaParada(); s.modo = "jogando"; s.cursor = toque ? -1 : Math.floor(N / 2);
+      novaRodada();
+    }
+
+    function escolher(i) {
+      if (s.modo !== "jogando" || s.voando || i < 0 || i >= N || !s.est[i]) return;
+      var l = s.est[i];
+      if (l.titulo === s.pedido.titulo) {
+        s.voando = { i: i, t: 0 }; s.pontos++;
+      } else {
+        s.erro = i; perder("Esse é " + l.titulo + ". O leitor queria " + s.pedido.titulo + ".");
+      }
+    }
+
+    function perder(motivo) {
+      s.modo = "acabou"; s.tm = 0; s.motivo = motivo;
+      if (s.pontos > recorde) { recorde = s.pontos; salvarRecorde(recorde); s.novoRecorde = true; }
+      anunciar(motivo + " Você achou " + s.pontos + (s.pontos === 1 ? " livro" : " livros") +
+        (s.novoRecorde ? ", novo recorde." : ". Recorde: " + recorde + "."));
     }
 
     function acao() {
       if (s.modo === "parado") { comecar(); return; }
-      if (s.modo === "caiu") { if (s.tm > 0.6) { s = cenaParada(); comecar(); } return; }
+      if (s.modo === "acabou") { if (s.tm > 0.6) comecar(); return; }
       if (s.modo === "pausado") { s.modo = "jogando"; return; }
-      if (s.modo === "jogando" && !s.queda) s.queda = { y: yTopo() - ALT - 70, alvo: yTopo() - ALT };
+      if (s.modo === "jogando" && s.cursor >= 0) escolher(s.cursor);
     }
 
-    function yTopo() { return CHAO - s.pilha.length * ALT; }        /* y (sem câmera) do topo da pilha */
-
-    function assentar() {
-      var topo = s.pilha[s.pilha.length - 1], m = s.mov;
-      var esq = Math.max(m.x, topo.x), dir = Math.min(m.x + m.w, topo.x + topo.w);
-      var y = yTopo() - ALT;
-      if (dir - esq <= 2) {                                         /* errou o livro inteiro */
-        s.caindo.push({ x: m.x, y: y, w: m.w, l: m, vx: m.x < topo.x ? -60 : 60, vy: 0, ang: 0, va: m.x < topo.x ? -2.2 : 2.2 });
-        s.mov = null; perder(); return;
-      }
-      if (Math.abs(m.x - topo.x) < 5) {                             /* na mosca */
-        m.x = topo.x; s.seguidos++;
-        if (s.seguidos >= 3 && m.w < LARG0) { m.w = Math.min(LARG0, m.w + 14); m.x = topo.x - 7; s.avisos.push({ txt: "na mosca · +largura", t: 0, y: y }); }
-        else s.avisos.push({ txt: "na mosca", t: 0, y: y });
-      } else {
-        s.seguidos = 0;
-        var sobraX = m.x < esq ? m.x : dir, sobraW = m.w - (dir - esq);
-        s.caindo.push({ x: sobraX, y: y, w: sobraW, l: m, vx: m.x < esq ? -40 : 40, vy: -40, ang: 0, va: m.x < esq ? -3 : 3 });
-        m.x = esq; m.w = dir - esq;
-      }
-      s.pilha.push(m); s.pontos++;
-      s.vel = Math.min(estreito ? 330 : 400, s.vel + 9);
-      s.camAlvo = Math.max(0, (s.pilha.length * ALT) - (CHAO - 150));
-      novoMovel();
-    }
-
-    function perder() {
-      s.modo = "caiu"; s.tm = 0;
-      if (s.pontos > recorde) { recorde = s.pontos; salvarRecorde(recorde); s.novoRecorde = true; }
-      if (opcoes.placar) opcoes.placar.textContent = "A pilha ficou com " + s.pontos + (s.pontos === 1 ? " livro" : " livros") + (s.novoRecorde ? ", novo recorde." : ". Recorde: " + recorde + ".");
+    /* geometria de cada lombada */
+    function larg() { return (EST_W - 24) / N; }
+    function xDe(i) { return EST_X + 12 + i * larg(); }
+    function indiceEm(x, y) {
+      if (y < TOPO_EST - 20 || y > BASE + 4) return -1;
+      var i = Math.floor((x - EST_X - 12) / larg());
+      return i >= 0 && i < N ? i : -1;
     }
 
     function atualizar(dt) {
       s.t += dt; s.tm += dt;
-      s.cam += (s.camAlvo - s.cam) * Math.min(1, dt * 6);
-      if (s.modo === "jogando" && s.mov) {
-        if (s.queda) {
-          s.queda.y += 900 * dt;
-          if (s.queda.y >= s.queda.alvo) assentar();
-        } else {
-          s.mov.x += s.dir * s.vel * dt;
-          if (s.mov.x > W - s.mov.w * 0.4) { s.mov.x = W - s.mov.w * 0.4; s.dir = -1; }
-          if (s.mov.x < -s.mov.w * 0.6) { s.mov.x = -s.mov.w * 0.6; s.dir = 1; }
-        }
+      s.est.forEach(function (l, i) {
+        if (!l) return;
+        var alvo = (i === s.cursor && s.modo === "jogando") ? 10 : 0;
+        l.lev += (alvo - l.lev) * Math.min(1, dt * 14);
+      });
+      if (s.modo !== "jogando") return;
+      if (s.voando) {
+        s.voando.t += dt * (calmo ? 4 : 1.8);
+        if (s.voando.t >= 1) { s.voando = null; novaRodada(); }
+        return;
       }
-      s.caindo.forEach(function (c) { c.vy += 1500 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.ang += c.va * dt; });
-      s.caindo = s.caindo.filter(function (c) { return c.y - s.cam < H + 80; });
-      s.avisos.forEach(function (a) { a.t += dt; });
-      s.avisos = s.avisos.filter(function (a) { return a.t < 1; });
+      s.tempo -= dt;
+      if (s.tempo <= 0) { s.tempo = 0; perder("O leitor cansou de esperar por " + s.pedido.titulo + "."); }
     }
 
     /* ---------- desenho ---------- */
@@ -136,85 +141,132 @@
       ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
 
-    /* lombada de um livro deitado: cor da capa, dois filetes e o título */
-    function livro(l, x, y, w, sinal) {
-      if (w < 1) return;
-      ctx.fillStyle = l.fundo; rr(x, y, w, ALT - 1, 3); ctx.fill();
-      ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fillRect(x + 1, y + ALT - 5, w - 2, 3);
-      ctx.globalAlpha = 0.55; ctx.fillStyle = l.tinta;
-      if (w > 40) { ctx.fillRect(x + 8, y + 4, 2, ALT - 9); ctx.fillRect(x + w - 10, y + 4, 2, ALT - 9); }
+    function desenharLombada(l, x, y, w, h, realce) {
+      ctx.fillStyle = l.fundo; rr(x, y, w, h, 3); ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,.16)"; ctx.fillRect(x + w - 4, y + 2, 3, h - 4);
+      ctx.globalAlpha = 0.6; ctx.fillStyle = l.tinta;
+      ctx.fillRect(x + 4, y + 10, w - 8, 2); ctx.fillRect(x + 4, y + h - 14, w - 8, 2);
       ctx.globalAlpha = 1;
-      if (w > 60) {
-        ctx.save(); ctx.beginPath(); ctx.rect(x + 14, y, w - 28, ALT); ctx.clip();
-        ctx.fillStyle = l.tinta; ctx.font = "italic 600 13px Fraunces, Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        var t = l.titulo;
-        while (t.length > 3 && ctx.measureText(t).width > w - 34) t = t.slice(0, -2).trim() + "…";
-        if (ctx.measureText(t).width <= w - 30) ctx.fillText(t, x + w / 2, y + ALT / 2);
-        ctx.restore();
-      }
-      if (sinal) { ctx.fillStyle = sinal; ctx.font = "700 16px Fraunces, Georgia, serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(";", x + w + 6, y + ALT / 2); }
+      ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = l.tinta; ctx.font = "italic 600 " + (w < 40 ? 11 : 12) + "px Fraunces, Georgia, serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var t = l.titulo, max = h - 36;
+      while (t.length > 3 && ctx.measureText(t).width > max) t = t.slice(0, -2).trim() + "…";
+      ctx.fillText(t, 0, 0); ctx.restore();
+      if (realce) { ctx.strokeStyle = cor("--sinal", "#D19A2A"); ctx.lineWidth = 3; rr(x - 2, y - 2, w + 4, h + 4, 5); ctx.stroke(); }
     }
 
-    function texto(l1, l2) {
-      var cx = W / 2, papel = cor("--papel", "#F4ECDD"), tinta = cor("--tinta", "#221D18");
-      ctx.save(); ctx.font = "600 " + (estreito ? 22 : 26) + "px Fraunces, Georgia, serif";
-      var lw = Math.max(ctx.measureText(l1).width, 200) + 40;
+    /* ficha do pedido, com a fita do tempo embaixo */
+    function ficha(p, tinta, destaque) {
+      var fw = estreito ? 300 : 380, fx = (W - fw) / 2, fy = 14, fh = 78;
+      ctx.save(); ctx.translate(W / 2, fy + fh / 2); ctx.rotate(-0.015); ctx.translate(-W / 2, -(fy + fh / 2));
+      ctx.fillStyle = "rgba(0,0,0,.10)"; rr(fx + 3, fy + 4, fw, fh, 6); ctx.fill();
+      ctx.fillStyle = cor("--papel-3", "#FBF6EC"); rr(fx, fy, fw, fh, 6); ctx.fill();
+      ctx.strokeStyle = destaque; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fx + 12, fy + 26); ctx.lineTo(fx + fw - 12, fy + 26); ctx.stroke();
+      ctx.fillStyle = tinta; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      ctx.font = "600 10px system-ui, 'Segoe UI', sans-serif"; ctx.fillText("PEDIDO DO LEITOR", fx + 12, fy + 19);
+      ctx.textAlign = "center"; ctx.font = "600 " + (estreito ? 20 : 23) + "px Fraunces, Georgia, serif";
+      var t = p.titulo; while (t.length > 3 && ctx.measureText(t).width > fw - 24) t = t.slice(0, -2).trim() + "…";
+      ctx.fillText(t, W / 2, fy + 52);
+      ctx.font = "italic 13px Literata, Georgia, serif"; ctx.fillStyle = cor("--tinta-2", "#5a5048"); ctx.fillText(p.autor, W / 2, fy + 70);
+      ctx.restore();
+      if (s.modo !== "parado") {
+        var frac = s.limite ? s.tempo / s.limite : 0, mw = fw - 8;
+        ctx.fillStyle = cor("--linha", "rgba(0,0,0,.15)"); ctx.fillRect(fx + 4, fy + fh + 10, mw, 5);
+        ctx.fillStyle = frac < 0.3 ? destaque : cor("--sinal", "#D19A2A"); ctx.fillRect(fx + 4, fy + fh + 10, mw * frac, 5);
+      }
+    }
+
+    /* caixa de aviso: título, texto em até duas linhas e a instrução */
+    function aviso(titulo, texto, instrucao, tinta, papel) {
+      ctx.save();
+      var maxW = W - 64, linhas = [];
+      ctx.font = "italic 14px Literata, Georgia, serif";
+      if (texto) {
+        var palavras = texto.split(" "), atual = "";
+        palavras.forEach(function (p) {
+          var tenta = atual ? atual + " " + p : p;
+          if (ctx.measureText(tenta).width > maxW && atual) { linhas.push(atual); atual = p; } else atual = tenta;
+        });
+        if (atual) linhas.push(atual);
+        linhas = linhas.slice(0, 2);
+      }
+      var lw = 0;
+      linhas.forEach(function (l) { lw = Math.max(lw, ctx.measureText(l).width); });
+      ctx.font = "600 " + (estreito ? 19 : 22) + "px Fraunces, Georgia, serif"; lw = Math.max(lw, ctx.measureText(titulo).width);
+      lw = Math.min(W - 24, Math.max(lw, 200) + 36);
+      var h = 62 + linhas.length * 19, cy = TOPO_EST + 20;
       ctx.fillStyle = papel; ctx.strokeStyle = tinta; ctx.lineWidth = 1.5;
-      rr(cx - lw / 2, 76, lw, 68, 10); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = tinta; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(l1, cx, 108);
-      ctx.font = "500 14px system-ui, 'Segoe UI', sans-serif"; ctx.fillText(l2, cx, 130);
+      rr((W - lw) / 2, cy, lw, h, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = tinta; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillText(titulo, W / 2, cy + 30);
+      ctx.font = "italic 14px Literata, Georgia, serif";
+      linhas.forEach(function (l, k) { ctx.fillText(l, W / 2, cy + 52 + k * 19); });
+      ctx.font = "600 12px system-ui, 'Segoe UI', sans-serif"; ctx.fillStyle = cor("--destaque", "#9C3D24");
+      ctx.fillText(instrucao, W / 2, cy + h - 12);
       ctx.restore();
     }
 
     function desenhar() {
-      var madeira = cor("--madeira", "#6B4A2F"), tinta = cor("--tinta", "#221D18"), sinal = cor("--sinal", "#D19A2A");
+      var papel = cor("--papel", "#F4ECDD"), tinta = cor("--tinta", "#221D18"), madeira = cor("--madeira", "#6B4A2F"),
+          destaque = cor("--destaque", "#9C3D24");
       ctx.clearRect(0, 0, W, H);
-      ctx.save(); ctx.translate(0, s.cam);
 
-      /* mesa: tampo de madeira esfumado nas pontas */
-      var g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.12, madeira); g.addColorStop(0.88, madeira); g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g; ctx.fillRect(0, CHAO, W, 14);
-      ctx.globalAlpha = 0.35; ctx.fillRect(0, CHAO + 14, W, 32); ctx.globalAlpha = 1;
+      /* estante: fundo, laterais, topo e tábua */
+      ctx.fillStyle = madeira;
+      ctx.globalAlpha = 0.16; ctx.fillRect(EST_X, TOPO_EST - 24, EST_W, BASE - TOPO_EST + 24); ctx.globalAlpha = 1;
+      ctx.fillRect(EST_X - 8, TOPO_EST - 30, 10, BASE - TOPO_EST + 46);
+      ctx.fillRect(EST_X + EST_W - 2, TOPO_EST - 30, 10, BASE - TOPO_EST + 46);
+      ctx.fillRect(EST_X - 8, TOPO_EST - 34, EST_W + 16, 10);
+      ctx.fillRect(EST_X - 8, BASE, EST_W + 16, 14);
 
-      s.pilha.forEach(function (l, i) { livro(l, l.x, CHAO - (i + 1) * ALT, l.w); });
-
-      if (s.mov) {
-        var y;
-        if (s.modo === "parado") y = yTopo() - ALT - 54 + (calmo ? 0 : Math.sin(s.t * 2.2) * 5);
-        else y = s.queda ? s.queda.y : yTopo() - ALT - 70;
-        if (s.modo === "parado") {
-          ctx.save(); var cx = s.mov.x + s.mov.w / 2; ctx.translate(cx, y + ALT / 2); ctx.rotate(calmo ? -0.05 : Math.sin(s.t * 1.6) * 0.05 - 0.04);
-          livro(s.mov, -s.mov.w / 2, -ALT / 2, s.mov.w); ctx.restore();
-        } else {
-          /* sombra-guia de onde o livro vai cair */
-          ctx.fillStyle = "rgba(0,0,0,.08)"; ctx.fillRect(s.mov.x, yTopo() - 4, s.mov.w, 4);
-          livro(s.mov, s.mov.x, y, s.mov.w);
+      var w = larg() - 4;
+      s.est.forEach(function (l, i) {
+        var x = xDe(i) + 2;
+        if (!l) {                                         /* vaga vazia, tracejada */
+          ctx.setLineDash([5, 4]); ctx.strokeStyle = destaque; ctx.lineWidth = 1.5;
+          rr(x + 1, BASE - 170, w - 2, 168, 3); ctx.stroke(); ctx.setLineDash([]);
+          ctx.save(); ctx.translate(x + w / 2, BASE - 86); ctx.rotate(-Math.PI / 2);
+          ctx.fillStyle = destaque; ctx.font = "italic 600 12px Fraunces, Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText("404", 0, 0); ctx.restore();
+          return;
         }
+        if (s.voando && s.voando.i === i) return;
+        var dx = 0;
+        if (s.modo === "acabou" && i === s.erro && !calmo) dx = Math.sin(s.tm * 40) * Math.max(0, 4 - s.tm * 8);
+        desenharLombada(l, x + dx, BASE - l.alt - l.lev, w, l.alt, i === s.cursor && s.modo === "jogando" && !toque);
+      });
+
+      ficha(s.pedido, tinta, destaque);
+
+      /* o livro certo sobe até a ficha */
+      if (s.voando) {
+        var l = s.est[s.voando.i], k = suave(s.voando.t);
+        var x0 = xDe(s.voando.i) + 2, y0 = BASE - l.alt, x1 = W / 2 - w / 2, y1 = 20;
+        ctx.save(); ctx.globalAlpha = 1 - Math.max(0, (k - 0.75) * 4);
+        desenharLombada(l, x0 + (x1 - x0) * k, y0 + (y1 - y0) * k - Math.sin(k * Math.PI) * 40, w, l.alt, false);
+        ctx.restore();
+        ctx.fillStyle = cor("--sinal", "#D19A2A"); ctx.font = "italic 700 16px Fraunces, Georgia, serif"; ctx.textAlign = "center";
+        ctx.globalAlpha = 1 - k; ctx.fillText("achou!", W / 2, TOPO_EST - 44 - k * 16); ctx.globalAlpha = 1;
       }
 
-      s.caindo.forEach(function (c) {
-        ctx.save(); ctx.translate(c.x + c.w / 2, c.y + ALT / 2); ctx.rotate(c.ang);
-        livro(c.l, -c.w / 2, -ALT / 2, c.w); ctx.restore();
-      });
-
-      s.avisos.forEach(function (a) {
-        ctx.globalAlpha = 1 - a.t; ctx.fillStyle = sinal; ctx.font = "italic 700 15px Fraunces, Georgia, serif"; ctx.textAlign = "center";
-        ctx.fillText(a.txt, W / 2, a.y - 10 - a.t * 26); ctx.globalAlpha = 1;
-      });
-      ctx.restore();
-
-      /* placar fixo no canto, como etiqueta de preço */
+      /* placar */
       if (s.modo !== "parado") {
         ctx.fillStyle = tinta; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
-        ctx.font = "600 30px Fraunces, Georgia, serif"; ctx.fillText(String(s.pontos), W - 16, 40);
-        ctx.font = "500 12px system-ui, 'Segoe UI', sans-serif";
-        ctx.fillText((s.pontos === 1 ? "livro" : "livros") + " · recorde " + recorde, W - 16, 58);
+        var rot = (s.pontos === 1 ? "achado" : "achados") + " · recorde " + recorde;
+        if (estreito) {                                  /* celular: uma linha só, abaixo da fita do tempo */
+          ctx.textAlign = "center"; ctx.font = "600 12px system-ui, 'Segoe UI', sans-serif";
+          ctx.fillText(s.pontos + " " + rot, W / 2, 128);
+        } else {
+          ctx.font = "600 26px Fraunces, Georgia, serif"; ctx.fillText(String(s.pontos), W - 14, 40);
+          ctx.font = "500 11px system-ui, 'Segoe UI', sans-serif"; ctx.fillText(rot, W - 14, 56);
+        }
         ctx.textAlign = "left";
       }
+
       var de = toque ? "Toque" : "Espaço";
-      if (s.modo === "caiu") texto(s.novoRecorde ? "Novo recorde: " + s.pontos + (s.pontos === 1 ? " livro" : " livros") + "!" : "Caiu! Ficou com " + s.pontos + (s.pontos === 1 ? " livro" : " livros"), de + " para empilhar de novo");
-      else if (s.modo === "pausado") texto("Pausado", de + " para continuar");
+      if (s.modo === "acabou") aviso(s.novoRecorde ? "Novo recorde: " + s.pontos + (s.pontos === 1 ? " livro" : " livros") + "!" : "Você achou " + s.pontos + (s.pontos === 1 ? " livro" : " livros"),
+        s.motivo, de + " para procurar de novo", tinta, papel);
+      else if (s.modo === "pausado") aviso("Pausado", "", de + " para continuar", tinta, papel);
     }
 
     var s = cenaParada();
@@ -227,11 +279,33 @@
       requestAnimationFrame(passo);
     }
 
-    cv.addEventListener("pointerdown", function (e) { e.preventDefault(); acao(); });
+    function ponto(e) {
+      var r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+    }
+    cv.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      if (s.modo !== "jogando") { acao(); return; }
+      var p = ponto(e), i = indiceEm(p.x, p.y);
+      if (i >= 0) { s.cursor = i; escolher(i); }
+    });
+    cv.addEventListener("pointermove", function (e) {
+      if (s.modo !== "jogando" || e.pointerType === "touch") return;
+      var p = ponto(e), i = indiceEm(p.x, p.y);
+      cv.style.cursor = i >= 0 ? "pointer" : "default";
+      if (i >= 0) s.cursor = i;
+    });
     document.addEventListener("keydown", function (e) {
       var alvo = e.target;
       if (alvo && alvo !== cv && alvo.closest && alvo.closest("a, button, input, textarea, select")) return; /* não rouba links e botões */
-      if (e.code === "Space" || e.key === " " || e.code === "ArrowDown") { e.preventDefault(); acao(); }
+      if (s.modo === "jogando" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        e.preventDefault();
+        if (s.cursor < 0) s.cursor = Math.floor(N / 2);
+        else s.cursor = (s.cursor + (e.key === "ArrowRight" ? 1 : -1) + N) % N;
+        if (s.est[s.cursor]) anunciar((s.cursor + 1) + " de " + N + ": " + s.est[s.cursor].titulo);
+        return;
+      }
+      if (e.code === "Space" || e.key === " " || e.key === "Enter") { e.preventDefault(); acao(); }
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && s.modo === "jogando") s.modo = "pausado";
