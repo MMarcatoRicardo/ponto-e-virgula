@@ -1,0 +1,66 @@
+/* Sobre: a livraria (ficha catalográfica e marcadores) e o estudo de caso do site. */
+.sobre-loja { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: center; margin-top: 8px; }
+.sobre-texto p:not(.miudo) { color: var(--tinta-2); max-width: 60ch; }
+.sobre-texto h1 { max-width: 16ch; }
+
+/* ficha catalográfica, como no verso da folha de rosto */
+.ficha-catalografica { margin: 0; padding: 22px 24px 18px; background: #fffdf7; border: 1.5px solid var(--tinta); font: .88rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #2a241d; box-shadow: 8px 8px 0 color-mix(in srgb, var(--tinta) 12%, transparent); }
+.ficha-catalografica figcaption { font: 600 .72rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); text-align: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--linha); }
+.ficha-corpo { display: grid; grid-template-columns: 52px 1fr; gap: 10px; }
+.ficha-corpo p { margin: 0 0 .7em; }
+.cutter { font-weight: 700; }
+.cdd { text-align: right; font-weight: 700; }
+
+/* marcadores de página com os valores */
+.marcadores { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.marcadores li { position: relative; padding: 26px 22px 46px; background: var(--destaque); color: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 26px), 0 100%); }
+.marcadores li:nth-child(2) { background: var(--madeira); }
+.marcadores li:nth-child(3) { background: var(--tinta); }
+.marcadores strong { display: block; font: 600 1.5rem var(--serif); margin-bottom: 6px; }
+.marcadores strong::after { content: ";"; color: var(--sinal); }
+.marcadores span { font-size: .95rem; opacity: .9; }
+
+/* ---------- estudo de caso ---------- */
+.projeto { margin-top: 110px; padding-top: 60px; border-top: 2px solid var(--tinta); scroll-margin-top: calc(var(--topo) + 10px); }
+.projeto .lead { font-size: 1.15rem; color: var(--tinta-2); max-width: 64ch; }
+.linha-tempo { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; }
+.linha-tempo::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: var(--linha); }
+.linha-tempo li { position: relative; padding-top: 32px; }
+.linha-tempo li::before { content: ""; position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--papel); border: 3px solid var(--destaque); }
+.linha-tempo li:last-child::before { background: var(--destaque); }
+.quando { display: block; font: 600 .78rem var(--ui); letter-spacing: .08em; text-transform: uppercase; color: var(--destaque); margin-bottom: 4px; }
+.linha-tempo strong { font: 600 1.2rem var(--serif); }
+.linha-tempo p { color: var(--tinta-2); font-size: .95rem; margin-top: 6px; }
+
+.antes-depois { margin: 64px 0 0; }
+.quadro { position: relative; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--tinta); cursor: ew-resize; touch-action: pan-y; user-select: none; aspect-ratio: 1366 / 860; background: var(--papel-2); }
+.quadro img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.quadro .antes { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+.divisa { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; background: var(--sinal); pointer-events: none; }
+.divisa span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; background: var(--sinal); color: var(--tinta); display: grid; place-items: center; font: 700 1rem var(--ui); box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.rotulo-ad { position: absolute; top: 14px; padding: 4px 10px; border-radius: 999px; background: rgba(20,16,12,.75); color: #fff; font: 600 .78rem var(--ui); text-transform: uppercase; letter-spacing: .08em; pointer-events: none; }
+.r-antes { left: 14px; } .r-depois { right: 14px; }
+#regua { width: 100%; margin: 14px 0 6px; accent-color: var(--destaque); }
+.antes-depois figcaption { font: .88rem var(--ui); color: var(--tinta-2); }
+
+.errata { margin-top: 64px; max-width: 860px; }
+.errata h3 { font: 600 .82rem var(--ui); letter-spacing: .14em; text-transform: uppercase; text-align: center; border-block: 1px solid var(--tinta); padding: 8px 0; margin: 0; }
+.errata table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.errata th { font: italic 500 .9rem var(--texto); text-align: left; color: var(--tinta-2); padding: 12px 14px 6px; border-bottom: 1px solid var(--linha); }
+.errata td { padding: 12px 14px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.errata td:first-child { color: var(--tinta-2); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--destaque) 70%, transparent); width: 42%; }
+.errata td:last-child { font-weight: 500; }
+
+.feito-com { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 64px; padding: 32px; background: var(--papel-3); border: 1px solid var(--linha); border-radius: 16px; }
+.feito-com p { color: var(--tinta-2); }
+.links-projeto a { font-weight: 600; }
+
+@media (max-width: 860px) {
+  .sobre-loja, .feito-com { grid-template-columns: 1fr; gap: 28px; }
+  .marcadores, .linha-tempo { grid-template-columns: 1fr; }
+  .marcadores li { padding-bottom: 40px; }
+  .linha-tempo::before { top: 0; bottom: 0; left: 7px; right: auto; width: 2px; height: auto; }
+  .linha-tempo li { padding: 0 0 0 34px; }
+  .feito-com { padding: 22px 18px; }
+  .errata td { padding: 10px 8px; }
+}

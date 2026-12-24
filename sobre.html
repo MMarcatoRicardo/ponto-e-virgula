@@ -1,86 +1,159 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        .valores {
-            display: flex;
-            flex-wrap: wrap;
-            padding: 0;
-            list-style: none;
-        }
-
-        .valores li {
-            background-color: #1E3A5F;
-            color: #FFFFFF;
-            padding: 6px 16px;
-            margin: 0 8px 8px 0;
-            border-radius: 20px;
-        }
-
-        .video-sobre {
-            width: 100%;
-            border-radius: 8px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobre a livraria e como o site foi feito; Ponto e Vírgula</title>
+  <meta name="description" content="A história da Ponto e Vírgula, livraria fictícia de clássicos brasileiros, e como o site saiu de um trabalho de faculdade para um modelo de livraria.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/sobre">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Sobre a livraria e como o site foi feito; Ponto e Vírgula">
+  <meta property="og:description" content="A história da Ponto e Vírgula, livraria fictícia de clássicos brasileiros, e como o site saiu de um trabalho de faculdade para um modelo de livraria.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/sobre">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/sobre.css?v=2">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="assinatura.html">Assinatura</a></li>
-                        <li class="nav-item"><a class="nav-link" href="mais-vendidos.html">Mais vendidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="resenhas.html">Resenhas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="clube.html">Clube</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="sobre.html">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                        <li class="nav-item"><a class="nav-link botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre" aria-current="page">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
 
-    <main>
-        <section class="container">
-            <h2>Sobre a Ponto e Vírgula</h2>
-            <div class="row">
-                <div class="col-md-6">
-                    <p>A Ponto e Vírgula nasceu em Curitiba da vontade de juntar duas coisas: uma livraria pequena, com livros escolhidos a dedo, e um lugar onde os leitores pudessem contar o que acharam de cada leitura.</p>
-                    <p>O nome vem do sinal que pede uma pausa sem encerrar a frase. É assim que pensamos a leitura: uma pausa no dia que continua na conversa com outras pessoas.</p>
-                    <ul class="valores">
-                        <li>Curadoria</li>
-                        <li>Comunidade</li>
-                        <li>Café</li>
-                    </ul>
-                </div>
-                <div class="col-md-6">
-                    <video controls src="video/institucional.mp4" class="video-sobre"></video>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <section class="sobre-loja" aria-labelledby="titulo-sobre">
+      <div class="sobre-texto">
+        <p class="miudo">Sobre a livraria</p>
+        <h1 id="titulo-sobre">Uma pausa que não encerra a frase<span class="sinal">;</span></h1>
+        <p>A <span data-loja="nome">Ponto e Vírgula</span> é uma livraria pequena de clássicos brasileiros no Centro de Curitiba. Pequena de propósito: cabe numa estante grande e numa mesa de café.</p>
+        <p>O nome vem do sinal que pede uma pausa sem encerrar a frase. É assim que a gente pensa a leitura: uma pausa no dia que continua na conversa com outras pessoas, no balcão, no mural de resenhas ou no clube de sábado.</p>
+        <p>Todos os livros estão em domínio público e saem em edições da casa. Cada um ganhou uma capa desenhada aqui.</p>
+      </div>
+      <figure class="ficha-catalografica" aria-label="Ficha catalográfica da livraria">
+        <figcaption>Dados internacionais de catalogação da livraria</figcaption>
+        <div class="ficha-corpo">
+          <span class="cutter">P919</span>
+          <div>
+            <p><strong><span data-loja="nome">Ponto e Vírgula</span><span data-loja="sinal">;</span></strong> livraria de clássicos brasileiros / <span data-loja="cidade">Curitiba/PR</span>: <span data-loja="endereco">Rua das Letras, 1899</span>, 2026.</p>
+            <p><span id="n-titulos">22</span> títulos : il. color. ; 1 estante, 1 mesa redonda.</p>
+            <p>1. Livros. 2. Café. 3. Conversa. I. Título.</p>
+          </div>
         </div>
-    </footer>
+        <div class="cdd">CDD 028</div>
+      </figure>
+    </section>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
+    <ul class="marcadores" aria-label="O que a livraria preza">
+      <li><strong>Curadoria</strong><span>Poucos livros, escolhidos a dedo. Se não cabe na estante, não entra.</span></li>
+      <li><strong>Comunidade</strong><span>Mural de resenhas, clube aos sábados e conversa fiada no balcão.</span></li>
+      <li><strong>Café</strong><span>Coado na hora, para ler o primeiro capítulo antes de levar.</span></li>
+    </ul>
+
+    <section class="projeto" id="projeto" aria-labelledby="titulo-projeto">
+      <p class="miudo">Como este site foi feito</p>
+      <h2 id="titulo-projeto">A livraria não existe. O site, sim<span class="sinal">;</span></h2>
+      <p class="lead">A Ponto e Vírgula é um projeto de portfólio. Começou como trabalho de faculdade e virou um modelo de site para livrarias pequenas: nome, cores, endereço, WhatsApp e acervo ficam num cadastro, e o site inteiro se refaz a partir dele.</p>
+
+      <ol class="linha-tempo">
+        <li><span class="quando">2026 · 2º período</span><strong>O trabalho da disciplina</strong>
+          <p>Projeto em dupla para Desenvolvimento Front-End para Web, na Universidade Positivo. Erik Comegno propôs o tema da livraria e fez as páginas de resenhas, clube, sobre e contato. Ricardo Medeiros Marcato fez o início, o catálogo, a página do livro, a assinatura e os mais vendidos. HTML, CSS, Bootstrap e JavaScript, com cada página do tamanho da tela, como o professor pediu.</p></li>
+        <li><span class="quando">depois da entrega</span><strong>Refeito do zero</strong>
+          <p>A versão entregue ficou guardada no repositório. A nova trocou o Bootstrap por um desenho próprio, os livros com direitos autorais por clássicos em domínio público e o botão que mandava para outro site por uma sacola de verdade.</p></li>
+        <li><span class="quando">hoje</span><strong>Modelo para livrarias</strong>
+          <p>Qualquer livraria pequena pode usar: troca o cadastro da loja e o acervo, e o pedido chega no WhatsApp dela. Sem servidor, sem mensalidade.</p></li>
+      </ol>
+
+      <figure class="antes-depois" id="comparar">
+        <div class="quadro">
+          <img src="img/projeto/depois.webp" alt="Página de mais vendidos hoje: pilhas de livros sobre um balcão de madeira" width="1366" height="860" loading="lazy">
+          <div class="antes" id="lado-antes"><img src="img/projeto/antes.webp" alt="Página de mais vendidos na versão da faculdade: uma tabela com fundo azul-escuro" width="1366" height="860" loading="lazy"></div>
+          <div class="divisa" id="divisa" aria-hidden="true"><span>‹ ›</span></div>
+          <span class="rotulo-ad r-antes" aria-hidden="true">antes</span><span class="rotulo-ad r-depois" aria-hidden="true">depois</span>
+        </div>
+        <label class="oculto" for="regua">Quanto mostrar da versão antiga</label>
+        <input type="range" id="regua" min="0" max="100" value="50">
+        <figcaption>A mesma página, Mais vendidos, na versão entregue na faculdade e hoje. Arraste para comparar.</figcaption>
+      </figure>
+
+      <div class="errata">
+        <h3>Errata</h3>
+        <table>
+          <thead><tr><th scope="col">Onde se lê</th><th scope="col">Leia-se</th></tr></thead>
+          <tbody>
+            <tr><td>“Comprar” levava para outro site</td><td>sacola com comanda e pedido pronto para o WhatsApp da loja</td></tr>
+            <tr><td>capas de editora baixadas da internet</td><td>capas desenhadas em código, uma para cada livro</td></tr>
+            <tr><td>12 livros com direitos autorais</td><td>22 clássicos brasileiros em domínio público, 16 com o começo para ler</td></tr>
+            <tr><td>tabela de mais vendidos</td><td>pilhas no balcão, com a altura das vendas</td></tr>
+            <tr><td>áudio com voz sintética</td><td>leitor com virar de página, na grafia da primeira edição</td></tr>
+            <tr><td>páginas soltas, cada uma com seus dados</td><td>um cadastro da loja que troca nome, cores e acervo do site inteiro</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="feito-com">
+        <div>
+          <h3>Feito com</h3>
+          <p>HTML, CSS e JavaScript puros, sem framework e sem servidor. Os dados da loja e dos livros ficam em dois arquivos de texto. Fontes Fraunces e Literata. Trechos dos livros da Wikisource. Hospedado no GitHub Pages.</p>
+        </div>
+        <div>
+          <h3>Créditos</h3>
+          <p>Erik Comegno e Ricardo Medeiros Marcato na versão da faculdade. Ricardo na versão de hoje.</p>
+          <p class="links-projeto"><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a> · <a href="https://github.com/MMarcatoRicardo/ponto-e-virgula/tree/entrega-faculdade">versão entregue na faculdade</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/sobre.js?v=2"></script>
 </body>
 </html>
