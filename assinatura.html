@@ -1,124 +1,127 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assinatura - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assinatura: um clássico por mês; Ponto e Vírgula</title>
+  <meta name="description" content="Caixa mensal da Ponto e Vírgula: um clássico em edição da casa, revista, marcador e um mimo de leitor.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/assinatura">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Assinatura: um clássico por mês; Ponto e Vírgula">
+  <meta property="og:description" content="Caixa mensal da Ponto e Vírgula: um clássico em edição da casa, revista, marcador e um mimo de leitor.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/assinatura">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/assinatura.css?v=2">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="assinatura.html">Assinatura</a></li>
-                        <li class="nav-item"><a class="nav-link" href="mais-vendidos.html">Mais vendidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="resenhas.html">Resenhas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="clube.html">Clube</a></li>
-                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                        <li class="nav-item"><a class="nav-link botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura" aria-current="page">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
 
-    <main>
-        <section class="faixa-assinatura">
-            <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div>
-                    <h2>Caixa Ponto e Vírgula<span class="destaque">;</span></h2>
-                    <p class="mb-0">Todo mês, um livro surpresa escolhido pelos nossos curadores, com revista e mimo de leitor.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="container">
-            <h3 class="titulo-secao">Como funciona</h3>
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <div class="passo">
-                        <span class="numero-passo">1</span>
-                        <h4>Assine</h4>
-                        <p>Clique em assinar e pronto. O plano é mensal e você cancela quando quiser.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="passo">
-                        <span class="numero-passo">2</span>
-                        <h4>Surpresa</h4>
-                        <p>Os curadores escolhem o livro. Você só descobre qual é quando abre a caixa.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="passo">
-                        <span class="numero-passo">3</span>
-                        <h4>Conversa</h4>
-                        <p>A caixa chega até o dia 15 e o livro é debatido no encontro on-line do mês.</p>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="titulo-secao">O que vem na caixa</h3>
-            <div class="row g-3">
-                <div class="col-6 col-md-3">
-                    <div class="card conteudo-caixa">
-                        <img src="img/produtos/caixa.svg" class="card-img-top" alt="Caixa com livro">
-                        <div class="card-body">Livro em edição exclusiva</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="card conteudo-caixa">
-                        <img src="img/produtos/revista.svg" class="card-img-top" alt="Revista Pausa">
-                        <div class="card-body">Revista com os bastidores da obra</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="card conteudo-caixa">
-                        <img src="img/produtos/marcadores.svg" class="card-img-top" alt="Marcadores de página">
-                        <div class="card-body">Marcador colecionável</div>
-                    </div>
-                </div>
-                <div class="col-6 col-md-3">
-                    <div class="card conteudo-caixa">
-                        <img src="img/produtos/caneca-marca.svg" class="card-img-top" alt="Caneca">
-                        <div class="card-body">Mimo de leitor surpresa</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card montar">
-                <div class="card-body">
-                    <h3 class="h5">Assine a Caixa Ponto e Vírgula<span class="destaque">;</span></h3>
-                    <div class="resumo-preco">
-                        <span class="preco-mes">R$ 69,90</span><span>/mês</span>
-                        <p class="small mb-0">Cancele quando quiser, sem multa.</p>
-                    </div>
-                    <button id="btnAssinar" class="btn btn-destaque w-100 mt-3">Assinar agora</button>
-                    <div id="avisoAssinatura" class="alert alert-success oculta"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <section class="abre-caixa" aria-labelledby="titulo-assinatura">
+      <div class="texto-caixa">
+        <p class="miudo">Assinatura</p>
+        <h1 id="titulo-assinatura">Um clássico por mês, embrulhado<span class="sinal">;</span></h1>
+        <p class="sub">A curadoria escolhe o livro e você só descobre qual é quando abre a caixa. Chega até o dia 15, e quem quiser conversa sobre ele no clube.</p>
+        <p class="preco-caixa">a partir de <strong id="preco-mensal">R$ 69,90</strong> por mês, cancele quando quiser</p>
+        <button type="button" class="botao quente" id="abrir-caixa" aria-controls="na-caixa" aria-expanded="false">Abrir a caixa</button>
+      </div>
+      <div class="cena-caixa">
+        <div class="caixa" id="caixa" aria-hidden="true">
+          <div class="item-caixa i1"><svg viewBox="0 0 120 160"><rect x="6" y="6" width="108" height="148" rx="4" fill="#C9A77A"/><path d="M6 60 H114 M60 6 V154" stroke="#8C6A43" stroke-width="5"/><path d="M60 60 C40 40 38 30 50 28 C58 28 60 44 60 60 C60 44 62 28 70 28 C82 30 80 40 60 60Z" fill="none" stroke="#8C6A43" stroke-width="4"/><rect x="72" y="96" width="34" height="22" rx="3" fill="#FFF8E8" transform="rotate(-10 89 107)"/><text x="89" y="113" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="16" fill="#9C3D24" transform="rotate(-10 89 107)">?</text></svg></div>
+          <div class="item-caixa i2"><svg viewBox="0 0 110 150"><rect x="4" y="4" width="102" height="142" rx="2" fill="#FFFDF7" stroke="#221D18" stroke-width="2"/><text x="14" y="38" font-family="Fraunces, serif" font-weight="700" font-size="28" fill="#9C3D24">Pausa</text><rect x="14" y="52" width="82" height="50" fill="#D19A2A" opacity=".55"/><path d="M14 114 H96 M14 124 H80 M14 134 H88" stroke="#221D18" stroke-width="3" opacity=".35"/></svg></div>
+          <div class="item-caixa i3"><svg viewBox="0 0 44 170"><path d="M4 4 H40 V150 L22 136 L4 150Z" fill="#9C3D24"/><text x="22" y="44" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="26" fill="#D19A2A">;</text><path d="M22 4 C24 -8 30 -12 34 -16" stroke="#D19A2A" stroke-width="3" fill="none"/></svg></div>
+          <div class="item-caixa i4"><svg viewBox="0 0 90 120"><path d="M45 4 V30" stroke="#6B4A2F" stroke-width="2"/><rect x="30" y="0" width="30" height="18" rx="2" fill="#D19A2A"/><path d="M14 30 H76 L70 112 H20Z" fill="#E9DFC9" stroke="#6B4A2F" stroke-width="2"/><text x="45" y="80" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="15" fill="#6B4A2F">chá</text></svg></div>
+          <svg class="fundo-caixa" viewBox="0 0 300 200"><path d="M10 40 H290 V196 H10Z" fill="#B88A55"/><path d="M10 40 H290 V62 H10Z" fill="#9E7343"/></svg>
+          <svg class="frente-caixa" viewBox="0 0 300 160"><path d="M0 10 H300 V160 H0Z" fill="#C99A62"/><path d="M0 10 H300 V24 H0Z" fill="#B88A55"/><rect x="84" y="64" width="132" height="54" rx="4" fill="#FFF8E8"/><text x="150" y="92" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="14" fill="#221D18" class="nome-caixa">Ponto e Vírgula<tspan fill="#D19A2A">;</tspan></text><text x="150" y="108" text-anchor="middle" font-family="Literata, serif" font-style="italic" font-size="10" fill="#6B4A2F">caixa do mês</text></svg>
+          <svg class="tampa-caixa" viewBox="0 0 320 70"><path d="M0 14 H320 V66 H0Z" fill="#D4A66C"/><path d="M0 14 H320 V24 H0Z" fill="#E2B880"/><path d="M150 14 H170 V66 H150Z" fill="#9C3D24"/><path d="M160 14 C120 -14 104 6 160 14 C216 6 200 -14 160 14Z" fill="#9C3D24"/></svg>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/assinatura.js"></script>
+    <ol class="na-caixa" id="na-caixa" aria-label="O que vem na caixa">
+      <li><strong>Um clássico em edição da casa</strong> embrulhado em papel kraft, com capa desenhada só para ele.</li>
+      <li><strong>A revista Pausa</strong> com a história por trás do livro e de quem o escreveu.</li>
+      <li><strong>Um marcador colecionável</strong> diferente a cada mês.</li>
+      <li><strong>Um mimo de leitor</strong> como o chá para acompanhar o primeiro capítulo.</li>
+    </ol>
+
+    <section class="anteriores" aria-labelledby="titulo-anteriores">
+      <h2 id="titulo-anteriores">Caixas que já saíram<span class="sinal">;</span></h2>
+      <p class="sub">A deste mês continua embrulhada até chegar às casas.</p>
+      <ol class="linha-caixas" id="anteriores"></ol>
+    </section>
+
+    <section class="assinar" aria-labelledby="titulo-assinar">
+      <div>
+        <p class="miudo">Monte a sua</p>
+        <h2 id="titulo-assinar">Conte o que você gosta<span class="sinal">;</span></h2>
+        <p>A curadoria usa isso para errar menos. Se o livro do mês for um que você já leu, a gente troca.</p>
+      </div>
+      <form class="form-assinar" id="form-assinar" novalidate>
+        <fieldset class="campo"><legend>Plano</legend><div class="planos" id="planos"></div></fieldset>
+        <fieldset class="campo"><legend>Movimentos que você curte <small>(opcional)</small></legend><div class="fichas" id="gostos"></div></fieldset>
+        <div class="campo"><label for="a-nome">Seu nome</label><input id="a-nome" name="nome" autocomplete="name" required minlength="2" maxlength="60"><div class="erro">Diga como podemos te chamar.</div></div>
+        <div class="campo"><label for="a-obs">Algo que a curadoria deve saber <small>(opcional)</small></label><input id="a-obs" name="obs" maxlength="140" placeholder="Ex.: já li quase todo o Machado"></div>
+        <button type="submit" class="botao quente">Montar a mensagem de assinatura</button>
+      </form>
+      <div class="assinar-pronto" id="assinar-pronto" hidden></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/assinatura.js?v=2"></script>
 </body>
 </html>
