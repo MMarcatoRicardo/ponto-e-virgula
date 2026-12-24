@@ -1,0 +1,29 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# Variáveis de ambiente e credenciais (nunca versionar)
+.env
+.env.*
+*.pem
+*.key
+
+# Temporários
+*.log
+*.tmp
+*.bak
+
+# Arquivos de assistente e planos pessoais
+CLAUDE.md
+.claude/
+.agents/
+AGENTS.md
+PLANO_*.md

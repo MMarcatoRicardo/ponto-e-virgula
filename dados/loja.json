@@ -1,0 +1,30 @@
+{
+  "nome": "Ponto e Vírgula",
+  "sinal": ";",
+  "frase": "Toda boa história merece uma pausa",
+  "cidade": "Curitiba/PR",
+  "endereco": "Rua das Letras, 1899 · Centro (endereço fictício)",
+  "horario": "Terça a sábado, das 10h às 19h",
+  "whatsapp": "",
+  "entrega": {
+    "retirada": 0,
+    "motoboy": 12,
+    "correios": 22
+  },
+  "cores": {
+    "papel": "#F4ECDD",
+    "tinta": "#221D18",
+    "destaque": "#9C3D24",
+    "sinal": "#D19A2A",
+    "madeira": "#6B4A2F"
+  },
+  "assinatura": {
+    "mensal": 69.9,
+    "trimestral": 189.9
+  },
+  "clube": {
+    "diaSemana": 6,
+    "hora": "16h",
+    "lugares": 10
+  }
+}
