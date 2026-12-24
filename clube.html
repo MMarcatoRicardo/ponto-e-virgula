@@ -1,79 +1,104 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clube do Livro - Ponto e Vírgula</title>
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clube do livro; Ponto e Vírgula</title>
+  <meta name="description" content="Clube do livro da Ponto e Vírgula: o clássico do mês, os encontros de sábado e um lugar na mesa.">
+  <link rel="canonical" href="https://mmarcatoricardo.github.io/ponto-e-virgula/clube">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ponto e Vírgula">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Clube do livro; Ponto e Vírgula">
+  <meta property="og:description" content="Clube do livro da Ponto e Vírgula: o clássico do mês, os encontros de sábado e um lugar na mesa.">
+  <meta property="og:url" content="https://mmarcatoricardo.github.io/ponto-e-virgula/clube">
+  <meta property="og:image" content="https://mmarcatoricardo.github.io/ponto-e-virgula/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Estante da livraria Ponto e Vírgula com lombadas de clássicos brasileiros">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4ECDD">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/loja.css?v=2">
+  <link rel="stylesheet" href="css/clube.css?v=2">
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-xl navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Ponto e Vírgula<span class="destaque">;</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menu">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
-                        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                        <li class="nav-item"><a class="nav-link" href="assinatura.html">Assinatura</a></li>
-                        <li class="nav-item"><a class="nav-link" href="mais-vendidos.html">Mais vendidos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="resenhas.html">Resenhas</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="clube.html">Clube</a></li>
-                        <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://www.skoob.com.br" target="_blank">Skoob</a></li>
-                        <li class="nav-item"><a class="nav-link botao-menu" href="nova-resenha.html">Escrever resenha</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="envelope">
+      <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+      <nav aria-label="Principal">
+        <ul class="menu" id="menu">
+          <li><a href="./">Início</a></li>
+          <li><a href="catalogo">Catálogo</a></li>
+          <li><a href="mais-vendidos">Mais vendidos</a></li>
+          <li><a href="clube" aria-current="page">Clube</a></li>
+          <li><a href="resenhas">Resenhas</a></li>
+          <li><a href="assinatura">Assinatura</a></li>
+          <li><a href="sobre">Sobre</a></li>
+          <li><a href="contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="abrir-menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <button type="button" class="botao-sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="rotulo">Sacola</span> <span class="conta" data-zero>0</span></button>
+    </div>
+  </header>
 
-    <main>
-        <section class="container">
-            <h2>Clube do Livro</h2>
-            <div class="row">
-                <div class="col-md-3">
-                    <img src="img/livros/dom-casmurro.jpg" class="capa-clube" alt="Capa de Dom Casmurro">
-                </div>
-                <div class="col-md-5">
-                    <h3>Livro do mês: Dom Casmurro</h3>
-                    <p>Em novembro vamos ler juntos o clássico de Machado de Assis. Capitu traiu ou não traiu Bentinho? Traga a sua opinião para os encontros.</p>
-                    <p>Ouça o começo do primeiro capítulo:</p>
-                    <audio controls src="audio/dom-casmurro-capitulo-1.mp3"></audio>
-                </div>
-                <div class="col-md-4">
-                    <div class="card encontros">
-                        <div class="card-body">
-                            <h3 class="card-title">Encontros</h3>
-                            <ul>
-                                <li>08/11 - Capítulos 1 a 30</li>
-                                <li>15/11 - Capítulos 31 a 70</li>
-                                <li>22/11 - Capítulos 71 a 110</li>
-                                <li>29/11 - Capítulos 111 a 148</li>
-                            </ul>
-                            <p>Sábados, às 16h, na nossa loja.</p>
-                            <button id="btnParticipar" class="btn btn-destaque">Quero participar</button>
-                            <div id="avisoClube" class="alert alert-success oculta"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+  <main id="conteudo" class="envelope">
+    <a class="link-voltar" href="./">← Voltar para a estante</a>
+    <div class="clube-topo">
+      <div class="clube-livro" id="livro-mes" aria-live="polite">
+        <p class="miudo">Clube do livro · carregando…</p>
+      </div>
+      <aside class="folhinha" id="folhinha" aria-label="Calendário dos encontros"></aside>
+    </div>
 
-    <footer>
-        <div class="container">
-            <p>Ponto e Vírgula<span class="destaque">;</span> Livraria e Resenhas - Curitiba/PR</p>
-        </div>
-    </footer>
+    <section class="encontros" aria-labelledby="titulo-encontros">
+      <h2 id="titulo-encontros">Os encontros<span class="sinal">;</span></h2>
+      <p class="sub" id="regra-encontros"></p>
+      <ol class="lista-encontros" id="lista-encontros"></ol>
+    </section>
 
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/clube.js"></script>
+    <section class="mesa-area" aria-labelledby="titulo-mesa">
+      <div class="mesa-texto">
+        <p class="miudo">Lugar na mesa</p>
+        <h2 id="titulo-mesa">Puxe uma cadeira<span class="sinal">;</span></h2>
+        <p id="mesa-resumo">A mesa é grande, mas não é infinita.</p>
+        <form class="form-clube" id="form-clube" novalidate>
+          <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" name="nome" autocomplete="name" required minlength="2" maxlength="40"><div class="erro">Diga como podemos te chamar.</div></div>
+          <button type="submit" class="botao quente">Reservar meu lugar</button>
+        </form>
+        <div id="clube-pronto" hidden></div>
+      </div>
+      <div class="mesa" id="mesa" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="envelope">
+      <div>
+        <a class="marca" href="./"><span data-loja="nome">Ponto e Vírgula</span><span class="sinal" data-loja="sinal">;</span></a>
+        <p style="margin-top:12px"><span data-loja="endereco">Rua das Letras, 1899 · Centro (endereço fictício)</span><br><span data-loja="horario">Terça a sábado, das 10h às 19h</span></p>
+      </div>
+      <ul>
+        <li><a href="catalogo">Catálogo</a></li>
+        <li><a href="mais-vendidos">Mais vendidos</a></li>
+        <li><a href="clube">Clube do livro</a></li>
+        <li><a href="assinatura">Assinatura</a></li>
+        <li><a href="resenhas">Resenhas</a></li>
+      </ul>
+      <ul>
+        <li><a href="sobre">Sobre a livraria</a></li>
+        <li><a href="contato">Contato</a></li>
+        <li><a href="sobre#projeto">Como o site foi feito</a></li>
+        <li><a href="https://github.com/MMarcatoRicardo/ponto-e-virgula">Código no GitHub</a></li>
+      </ul>
+      <p class="nota">Livraria fictícia, feita como projeto de portfólio por Ricardo Medeiros Marcato e Erik Comegno a partir de um trabalho de Desenvolvimento Front-End para Web (Universidade Positivo, 2026). Nada aqui é vendido de verdade. Trechos dos livros: Wikisource, domínio público.</p>
+    </div>
+  </footer>
+
+  <script src="js/loja.js?v=2"></script>
+  <script src="js/clube.js?v=2"></script>
 </body>
 </html>

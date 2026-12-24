@@ -1,0 +1,78 @@
+/* Clube do livro: livro do mês, folhinha, encontros e a mesa redonda. */
+.clube-topo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; margin-top: 12px; }
+.clube-livro { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; align-items: start; }
+.capa-clube { transform: rotate(-2deg); }
+.clube-livro h1 { margin: 6px 0 4px; }
+.clube-livro .autor { font-style: italic; color: var(--tinta-2); }
+.proximo-destaque { padding: 12px 16px; border-left: 4px solid var(--destaque); background: var(--papel-3); border-radius: 0 8px 8px 0; }
+.acoes-clube { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* folhinha de parede */
+.folhinha { position: relative; background: #fffdf7; padding: 30px 20px 18px; border-radius: 6px; box-shadow: 0 16px 34px -20px rgba(0,0,0,.55); transform: rotate(1.5deg); margin-top: 18px; }
+.argolas { position: absolute; top: -12px; left: 0; right: 0; display: flex; justify-content: center; gap: 120px; }
+.argolas i { width: 12px; height: 26px; border: 3px solid #8b8b8b; border-radius: 8px; background: transparent; }
+.folhinha-mes { font: 700 1.5rem var(--serif); text-transform: capitalize; text-align: center; color: var(--destaque); margin-bottom: 10px; }
+.folhinha-mes small { font: 500 .9rem var(--ui); color: var(--tinta-2); }
+.folhinha-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font: 500 .88rem/30px var(--ui); }
+.folhinha-grade b { font-weight: 700; color: var(--tinta-2); font-size: .75rem; }
+.folhinha-grade span { border-radius: 50%; position: relative; }
+.folhinha-grade .encontro { box-shadow: inset 0 0 0 2px var(--destaque); font-weight: 700; }
+.folhinha-grade .foi { color: var(--tinta-2); box-shadow: inset 0 0 0 2px var(--linha); }
+.folhinha-grade .foi::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: var(--destaque); transform: rotate(-35deg); opacity: .7; }
+.folhinha-grade .proximo { background: var(--destaque); color: #fff; box-shadow: none; }
+.folhinha-grade .hoje { text-decoration: underline 2px var(--sinal); text-underline-offset: 3px; }
+.folhinha-legenda { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font: .8rem var(--ui); color: var(--tinta-2); }
+.bolinha { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--destaque); }
+
+/* encontros */
+.encontros { margin-top: 72px; }
+.encontros .sub { color: var(--tinta-2); }
+.lista-encontros { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+.lista-encontros li { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 18px; padding: 12px 18px; border: 1.5px solid var(--linha); border-radius: 12px; background: var(--papel-3); }
+.dia-enc { display: flex; flex-direction: column; align-items: center; font: 600 .78rem var(--ui); text-transform: uppercase; color: var(--tinta-2); }
+.dia-enc strong { font: 700 1.7rem/1 var(--serif); color: var(--tinta); }
+.sobre-enc strong { font-family: var(--serif); }
+.estado-enc { font: 600 .85rem var(--ui); color: var(--tinta-2); }
+.lista-encontros .foi { opacity: .55; }
+.lista-encontros .foi .sobre-enc { text-decoration: line-through; text-decoration-color: var(--destaque); }
+.lista-encontros .proximo { border-color: var(--destaque); box-shadow: inset 4px 0 0 var(--destaque); }
+.lista-encontros .proximo .estado-enc { color: #fff; background: var(--destaque); padding: 4px 10px; border-radius: 999px; }
+
+/* mesa */
+.mesa-area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 80px; padding: 40px; background: var(--papel-3); border: 1px solid var(--linha); border-radius: 18px; }
+.mesa-texto p:not(.miudo) { color: var(--tinta-2); }
+.form-clube { display: grid; gap: 14px; max-width: 380px; margin-top: 18px; }
+.form-clube .botao { justify-self: start; }
+.reservado { font-size: 1.05rem; color: var(--tinta) !important; }
+#clube-pronto .balao-zap { max-width: 420px; }
+#clube-pronto .aviso-demo { max-width: 420px; }
+#clube-pronto .botao { margin: 6px 10px 0 0; }
+.mesa svg { width: 100%; max-width: 400px; margin-inline: auto; overflow: visible; }
+.tampo { fill: var(--madeira); }
+.tampo-borda { fill: none; stroke: var(--madeira-esc); stroke-width: 2; opacity: .5; }
+.xicara ellipse { fill: var(--papel-3); }
+.xicara path { fill: var(--papel); stroke: var(--tinta); stroke-width: 2; }
+.cadeira circle { fill: transparent; stroke: color-mix(in srgb, var(--tinta) 40%, transparent); stroke-width: 2; stroke-dasharray: 5 5; }
+.cadeira.cheia circle { fill: var(--papel-2); stroke: var(--tinta-2); stroke-dasharray: none; }
+.cadeira text { font: 700 18px var(--serif); fill: var(--tinta); }
+.cadeira.minha circle { fill: var(--destaque); stroke: var(--destaque); }
+.cadeira.minha text { fill: #fff; }
+.cadeira.chegando { animation: puxar .7s cubic-bezier(.3,1.4,.6,1); }
+@keyframes puxar { from { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+
+/* reserva a altura do livro do mês e da folhinha, montados pelo JavaScript (evita a página pular) */
+#livro-mes { min-height: 360px; }
+.folhinha { min-height: 316px; }
+
+@media (max-width: 960px) {
+  .clube-topo { grid-template-columns: 1fr; }
+  .folhinha { max-width: 320px; }
+}
+@media (max-width: 760px) {
+  .clube-livro { grid-template-columns: 1fr; gap: 20px; }
+  #livro-mes { min-height: 650px; }
+  .capa-clube { width: 150px; }
+  .mesa-area { grid-template-columns: 1fr; padding: 26px 20px; gap: 20px; }
+  .lista-encontros li { grid-template-columns: 54px 1fr; gap: 4px 14px; }
+  .estado-enc { grid-column: 2; justify-self: start; }
+}
